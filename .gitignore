@@ -1,0 +1,28 @@
+# Dependencies and generated build/test output
+node_modules/
+dist/
+coverage/
+
+# Local environment files; keep example templates version-controlled
+.env*
+!.env.example
+!.env.*.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Machine-local Claude settings
+.claude/settings.local.json
+
+# Unrelated AI video-generation skill
+.agents/skills/ai-video-generation/
+.claude/skills/ai-video-generation/

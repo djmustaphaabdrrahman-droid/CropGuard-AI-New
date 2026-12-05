@@ -1,0 +1,190 @@
+{
+  "app": {
+    "title": "CropGuard AI",
+    "welcome": "مرحباً بك في CropGuard AI",
+    "language": "اللغة",
+    "switchToEnglish": "English",
+    "switchToArabic": "العربية",
+    "description": "منصة بحثية لمراقبة الزراعة الدقيقة وتحليل البيانات"
+  },
+  "navigation": {
+    "home": "نظرة عامة",
+    "dashboard": "لوحة المتابعة",
+    "field": "مراقبة الحقل",
+    "sectors": "تحليل القطاعات",
+    "sensors": "مراقبة المستشعرات",
+    "analysis": "تحليل البيانات",
+    "decisions": "دعم القرار",
+    "reports": "التقارير",
+    "settings": "الإعدادات"
+  },
+  "sidebar": {
+    "navigation": "التنقل",
+    "collapse": "طي الشريط الجانبي",
+    "toggleMenu": "فتح قائمة التنقل",
+    "monitoring": "المراقبة",
+    "analytics": "التحليلات",
+    "system": "النظام"
+  },
+  "header": {
+    "systemName": "CropGuard AI",
+    "subtitle": "منصة أبحاث الزراعة الدقيقة",
+    "breadcrumb": "مسار التنقل",
+    "switchLanguage": "Switch to English"
+  },
+  "dashboard": {
+    "title": "نظرة عامة",
+    "eyebrow": "مراقبة الزراعة الدقيقة",
+    "subtitle": "بيئة عرض بحثية لمراقبة الحقول المحورية وتقييم جودة البيانات.",
+    "monitoringSummary": "ملخص المراقبة",
+    "otherSections": "أقسام النظام",
+    "fieldMonitoring": "مراقبة الحقل",
+    "fieldUnavailable": "لا يوجد نظام محوري متصل",
+    "pivotSystemStatus": "حالة نظام المحور",
+    "pivotUnavailable": "لا توجد بيانات حالة فعلية",
+    "sectorsUnavailable": "لم يتم تحميل إعدادات القطاعات",
+    "sensorAvailability": "توفر المستشعرات",
+    "qualityUnavailable": "لا توجد بيانات لاحتساب الجودة"
+  },
+  "status": {
+    "simulationMode": "بيئة محاكاة",
+    "awaitingSensors": "لا توجد مستشعرات فعلية متصلة",
+    "notConnected": "غير متصل",
+    "notConfigured": "غير مهيأ",
+    "notEvaluated": "غير مقيمة",
+    "unavailable": "غير متاح"
+  },
+  "sensors": {
+    "title": "مراقبة المستشعرات",
+    "availabilityDescription": "فئات القياس وحالة توفر البيانات في هذه البيئة.",
+    "noConnectedSensors": "لا توجد مستشعرات متصلة",
+    "missingDataNotice": "البيانات المفقودة لا تعني غياب الآفات. لا تتوفر قياسات فعلية في هذا العرض.",
+    "category": "فئة المستشعر",
+    "availability": "التوفر",
+    "dataQuality": "جودة البيانات",
+    "lastUpdate": "آخر تحديث",
+    "noReadings": "لا توجد قراءة",
+    "temperature": "درجة الحرارة",
+    "humidity": "الرطوبة",
+    "soilMoisture": "رطوبة التربة",
+    "pressure": "الضغط",
+    "flowRate": "معدل التدفق",
+    "windSpeed": "سرعة الرياح",
+    "windDirection": "اتجاه الرياح"
+  },
+  "dataQuality": {
+    "title": "جودة البيانات",
+    "description": "لا يمكن تقييم الجودة دون قياسات واردة.",
+    "noMeasurements": "لم تُستقبل بيانات لقياس الاكتمال أو الدقة أو التوقيت.",
+    "qualityNotice": "لا تُعرض درجات جودة أو نسب اكتمال تخمينية."
+  },
+  "visualization": {
+    "title": "مخطط مفاهيمي للري المحوري",
+    "subtitle": "تمثيل هندسي توضيحي لمركز الحقل والذراع والقطاعات.",
+    "conceptual": "رسم مفاهيمي",
+    "centerPivotField": "مخطط مفاهيمي لحقل ذي نظام ري محوري",
+    "pivotCenter": "مركز المحور",
+    "pivotCenterDescription": "نقطة ارتكاز توضيحية.",
+    "irrigationArm": "ذراع الري",
+    "irrigationArmDescription": "ذراع تخطيطي، وليس تحكماً فعلياً.",
+    "fieldSectors": "قطاعات الحقل",
+    "sectorDescription": "تقسيم توضيحي بلا قياسات أو حالات مرصودة.",
+    "simulatedData": "بيانات محاكاة",
+    "simulatedNotice": "رسم توضيحي فقط؛ لا يتصل بمحور أو مستشعرات فعلية."
+  },
+  "sectorAnalysis": {
+    "title": "تحليل القطاعات",
+    "subtitle": "اختر قطاعاً لمراجعة حالة الرصد والبيانات المتاحة له.",
+    "fieldDiagramLabel": "مخطط مفاهيمي لحقل ذي نظام ري محوري مقسم إلى {{count}} قطاعات قابلة للاختيار. لا يعرض بيانات رصد.",
+    "selectSector": "اختر القطاع {{value}}",
+    "resolutionLabel": "دقة تقسيم القطاعات",
+    "resolutionOption": "{{count}} قطاعاً · {{angle}}° لكل قطاع",
+    "detailsTitle": "تفاصيل القطاع",
+    "sectorIdentifier": "معرّف القطاع",
+    "observationStatus": "حالة الرصد",
+    "noObservation": "لا توجد بيانات رصد",
+    "dataAvailability": "توفر البيانات",
+    "insufficientData": "بيانات غير كافية",
+    "dataProvenance": "مصدر البيانات",
+    "noDataSource": "لم تُحمّل قراءات من مستشعرات فعلية أو مجموعة بيانات اصطناعية توضيحية.",
+    "analysisStatus": "حالة التحليل",
+    "analysisUnavailable": "التحليل غير متاح",
+    "relativeLocation": "الموقع النسبي",
+    "relativeLocationValue": "القطاع {{value}} · من {{start}}° إلى {{end}}° باتجاه عقارب الساعة بدءاً من الشمال",
+    "legendTitle": "مفتاح المخطط",
+    "selectedSectorLegend": "القطاع المحدد؛ التمييز يدل على الاختيار فقط",
+    "missingDataNotice": "عدم وجود رصد لا يعني غياب الآفات. البيانات المفقودة لا تعني كثافة آفات تساوي صفراً.",
+    "decisionNotice": "هذا العرض للمراقبة فقط؛ ولا يجيز المعالجة أو يتحكم بالآلة."
+  },
+  "analysis": {
+    "trendTitle": "اتجاهات المراقبة",
+    "trendDescription": "مثال بصري لسلاسل بيانات اصطناعية.",
+    "syntheticChartNotice": "بيانات اصطناعية لأغراض العرض فقط؛ ليست قياسات حقلية.",
+    "chartAccessibleLabel": "مخطط توضيحي لسلسلتين اصطناعيتين عبر خمس نقاط.",
+    "samplePoint": "نقطة {{value}}",
+    "syntheticSeries": "سلسلة اصطناعية {{value}}",
+    "sectorComparison": "مقارنة القطاعات",
+    "sectorComparisonDescription": "مخطط توضيحي لمؤشر اصطناعي بلا نتائج ميدانية.",
+    "sectorChartAccessibleLabel": "مقارنة توضيحية اصطناعية لأربعة قطاعات.",
+    "illustrativeIndex": "المؤشر والأطوال توضيحية ولا تمثل قياسات فعلية."
+  },
+  "sectors": {
+    "sectorNumber": "القطاع {{value}}"
+  },
+  "decisionSupport": {
+    "subtitle": "لا توجد قواعد قرار أو بيانات حقل متصلة في هذا العرض.",
+    "unavailable": "دعم القرار غير متاح: لا توجد بيانات مستشعرات متصلة أو نموذج مدرّب.",
+    "safetyNotice": "لا يقدم النظام توصيات مبيدات ولا إذناً بالمعالجة، ولا يتحكم بمضخة أو وحدة تحكم أو آلة رش."
+  },
+  "limitations": {
+    "title": "حدود النظام",
+    "subtitle": "نطاق التنفيذ الحالي والقيود العلمية والتشغيلية.",
+    "synthetic": {
+      "title": "بيانات اصطناعية",
+      "description": "الأمثلة الرسومية محاكاة وموسومة بوضوح."
+    },
+    "sensors": {
+      "title": "لا مستشعرات فعلية",
+      "description": "لا يوجد اتصال بأجهزة قياس ميدانية."
+    },
+    "model": {
+      "title": "لا نموذج ذكاء اصطناعي",
+      "description": "لا يوجد نموذج تنبؤ أو تصنيف مدرّب."
+    },
+    "prescription": {
+      "title": "لا وصفات مبيدات",
+      "description": "لا يصدر النظام توصيات معالجة كيميائية."
+    },
+    "control": {
+      "title": "لا تحكم مادي",
+      "description": "لا تحكم بمحور أو مضخة أو PLC أو رش."
+    }
+  },
+  "reports": {
+    "subtitle": "إنشاء التقارير وتصديرها",
+    "unavailable": "التقارير غير مفعلة",
+    "description": "لا يتوفر مصدر بيانات موصول أو مسار لإنشاء تقارير ضمن هذا العرض البحثي."
+  },
+  "settings": {
+    "subtitle": "إعدادات النظام والاتصال",
+    "unavailable": "الإعدادات غير مفعلة",
+    "description": "لا توجد إعدادات اتصال أو أجهزة فعلية مهيأة في هذا الإصدار."
+  },
+  "footer": {
+    "project": "CropGuard AI · واجهة بحثية توضيحية",
+    "disclaimer": "لا تستخدم هذه الواجهة لاتخاذ قرارات تشغيلية أو علاجية."
+  },
+  "common": {
+    "close": "إغلاق",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "loading": "جار التحميل...",
+    "error": "خطأ",
+    "refresh": "تحديث",
+    "export": "تصدير",
+    "filter": "تصفية",
+    "search": "بحث",
+    "clear": "مسح"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "app": {
+    "title": "CropGuard AI",
+    "welcome": "Welcome to CropGuard AI",
+    "language": "Language",
+    "switchToEnglish": "English",
+    "switchToArabic": "Arabic",
+    "description": "A research platform for precision agriculture monitoring and data analysis"
+  },
+  "navigation": {
+    "home": "Overview",
+    "dashboard": "Dashboard",
+    "field": "Field Monitoring",
+    "sectors": "Sector Analysis",
+    "sensors": "Sensor Monitoring",
+    "analysis": "Data Analysis",
+    "decisions": "Decision Support",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "sidebar": {
+    "navigation": "Navigation",
+    "collapse": "Collapse sidebar",
+    "toggleMenu": "Open navigation menu",
+    "monitoring": "Monitoring",
+    "analytics": "Analysis",
+    "system": "System"
+  },
+  "header": {
+    "systemName": "CropGuard AI",
+    "subtitle": "Precision Agriculture Research Platform",
+    "breadcrumb": "Breadcrumb",
+    "switchLanguage": "Switch to Arabic"
+  },
+  "dashboard": {
+    "title": "Overview",
+    "eyebrow": "Precision Agriculture Monitoring",
+    "subtitle": "A research demonstration environment for center-pivot field monitoring and data-quality assessment.",
+    "monitoringSummary": "Monitoring summary",
+    "otherSections": "System sections",
+    "fieldMonitoring": "Field monitoring",
+    "fieldUnavailable": "No pivot system connected",
+    "pivotSystemStatus": "Pivot system status",
+    "pivotUnavailable": "No live status data available",
+    "sectorsUnavailable": "No sector configuration loaded",
+    "sensorAvailability": "Sensor availability",
+    "qualityUnavailable": "No data available to assess quality"
+  },
+  "status": {
+    "simulationMode": "Simulation environment",
+    "awaitingSensors": "No physical sensors connected",
+    "notConnected": "Not connected",
+    "notConfigured": "Not configured",
+    "notEvaluated": "Not evaluated",
+    "unavailable": "Unavailable"
+  },
+  "sensors": {
+    "title": "Sensor monitoring",
+    "availabilityDescription": "Measurement categories and data availability in this environment.",
+    "noConnectedSensors": "No connected sensors",
+    "missingDataNotice": "Missing data does not indicate the absence of pests. No physical measurements are available in this demo.",
+    "category": "Sensor category",
+    "availability": "Availability",
+    "dataQuality": "Data quality",
+    "lastUpdate": "Last update",
+    "noReadings": "No reading",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "soilMoisture": "Soil moisture",
+    "pressure": "Pressure",
+    "flowRate": "Flow rate",
+    "windSpeed": "Wind speed",
+    "windDirection": "Wind direction"
+  },
+  "dataQuality": {
+    "title": "Data quality",
+    "description": "Quality cannot be assessed without incoming measurements.",
+    "noMeasurements": "No data has been received to assess completeness, accuracy, or timeliness.",
+    "qualityNotice": "No estimated quality scores or completeness percentages are shown."
+  },
+  "visualization": {
+    "title": "Center-pivot conceptual schematic",
+    "subtitle": "A geometric illustration of the field center, irrigation arm, and sectors.",
+    "conceptual": "Conceptual schematic",
+    "centerPivotField": "Conceptual schematic of a center-pivot field",
+    "pivotCenter": "Pivot center",
+    "pivotCenterDescription": "Illustrative center point.",
+    "irrigationArm": "Irrigation arm",
+    "irrigationArmDescription": "Schematic arm; not operational control.",
+    "fieldSectors": "Field sectors",
+    "sectorDescription": "Illustrative divisions with no observed readings or states.",
+    "simulatedData": "Simulated data",
+    "simulatedNotice": "Illustration only; not connected to a physical pivot or sensors."
+  },
+  "sectorAnalysis": {
+    "title": "Sector analysis",
+    "subtitle": "Select a field sector to review its current observation and data status.",
+    "fieldDiagramLabel": "Conceptual center-pivot field divided into {{count}} selectable sectors. No observation data is shown.",
+    "selectSector": "Select sector {{value}}",
+    "resolutionLabel": "Sector resolution",
+    "resolutionOption": "{{count}} sectors · {{angle}}° per sector",
+    "detailsTitle": "Sector details",
+    "sectorIdentifier": "Sector ID",
+    "observationStatus": "Observation status",
+    "noObservation": "No observation data",
+    "dataAvailability": "Data availability",
+    "insufficientData": "Insufficient data",
+    "dataProvenance": "Data provenance",
+    "noDataSource": "No physical sensor readings or synthetic demonstration dataset is loaded.",
+    "analysisStatus": "Analysis status",
+    "analysisUnavailable": "Analysis unavailable",
+    "relativeLocation": "Relative location",
+    "relativeLocationValue": "Sector {{value}} · {{start}}°–{{end}}° clockwise from north",
+    "legendTitle": "Map legend",
+    "selectedSectorLegend": "Selected sector; highlight indicates selection only",
+    "missingDataNotice": "No observation does not mean pests are absent. Missing data is not zero pest density.",
+    "decisionNotice": "This view is for monitoring only; it does not authorize treatment or control machinery."
+  },
+  "analysis": {
+    "trendTitle": "Monitoring trends",
+    "trendDescription": "Visual example of synthetic data series.",
+    "syntheticChartNotice": "Synthetic demonstration data only; these are not field measurements.",
+    "chartAccessibleLabel": "Illustrative chart of two synthetic series across five sample points.",
+    "samplePoint": "Point {{value}}",
+    "syntheticSeries": "Synthetic series {{value}}",
+    "sectorComparison": "Sector comparison",
+    "sectorComparisonDescription": "Illustrative synthetic index; no field results.",
+    "sectorChartAccessibleLabel": "Synthetic illustrative comparison of four sectors.",
+    "illustrativeIndex": "Index and bar lengths are illustrative and do not represent measurements."
+  },
+  "sectors": {
+    "sectorNumber": "Sector {{value}}"
+  },
+  "decisionSupport": {
+    "subtitle": "No decision rules or field data are connected in this demonstration.",
+    "unavailable": "Decision support is unavailable: no connected sensor data or trained model.",
+    "safetyNotice": "The system does not prescribe pesticides or authorize treatment, and cannot control a pump, PLC, pivot, or sprayer."
+  },
+  "limitations": {
+    "title": "System limitations",
+    "subtitle": "Current implementation scope and scientific and operational constraints.",
+    "synthetic": {
+      "title": "Synthetic data",
+      "description": "Illustrative charts are simulated and clearly labeled."
+    },
+    "sensors": {
+      "title": "No physical sensors",
+      "description": "No connection to field measurement devices."
+    },
+    "model": {
+      "title": "No trained AI model",
+      "description": "No trained prediction or classification model."
+    },
+    "prescription": {
+      "title": "No pesticide prescription",
+      "description": "The system does not issue chemical treatment advice."
+    },
+    "control": {
+      "title": "No physical control",
+      "description": "No pivot, pump, PLC, or spraying control."
+    }
+  },
+  "reports": {
+    "subtitle": "Report generation and export",
+    "unavailable": "Reports are not enabled",
+    "description": "No connected data source or report-generation workflow is available in this research demo."
+  },
+  "settings": {
+    "subtitle": "System and connection settings",
+    "unavailable": "Settings are not enabled",
+    "description": "No physical devices or connection settings are configured in this version."
+  },
+  "footer": {
+    "project": "CropGuard AI · Research interface demonstration",
+    "disclaimer": "Do not use this interface for operational or treatment decisions."
+  },
+  "common": {
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "loading": "Loading...",
+    "error": "Error",
+    "refresh": "Refresh",
+    "export": "Export",
+    "filter": "Filter",
+    "search": "Search",
+    "clear": "Clear"
+  }
+}
