@@ -1,0 +1,1117 @@
+:root {
+  color-scheme: dark;
+  --color-primary: #19c6b4;
+  --color-primary-dark: #109a8e;
+  --color-primary-light: #42d9c7;
+  --color-agricultural: #54d6a0;
+  --color-navy: #e6f0f3;
+  --color-background: #0b1015;
+  --color-surface: #121b24;
+  --color-surface-subtle: #172431;
+  --color-surface-hover: #1b2b38;
+  --color-border: #263744;
+  --color-border-strong: #3a5261;
+  --color-text-primary: #e6eef1;
+  --color-text-secondary: #b0c0c7;
+  --color-text-muted: #82949e;
+  --color-text-inverse: #071411;
+  --color-action-primary: #19c6b4;
+  --color-action-primary-hover: #42d9c7;
+  --color-action-secondary: #173a3b;
+  --color-status-success: #54d6a0;
+  --color-status-success-surface: #15362f;
+  --color-status-warning: #e6ba71;
+  --color-status-warning-surface: #352d20;
+  --color-status-danger: #ed8e8e;
+  --color-status-danger-surface: #392326;
+  --color-status-info: #77cde0;
+  --color-status-info-surface: #1b303a;
+  --color-success: #54d6a0;
+  --color-warning: #e6ba71;
+  --color-danger: #ed8e8e;
+  --shadow-card: 0 12px 32px rgb(0 0 0 / 18%);
+  --shadow-popover: 0 24px 70px rgb(0 0 0 / 48%);
+  --motion-fast: 150ms;
+  --motion-medium: 260ms;
+  --motion-entrance: 520ms;
+}
+
+html {
+  background: #0b1015;
+  color: #e6eef1;
+  font-size: 15px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 82% -18%, rgb(25 198 180 / 8%), transparent 42%),
+    #0b1015;
+  color: #e6eef1;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline-color: #42d9f5;
+}
+
+::selection {
+  background: rgb(25 198 180 / 30%);
+  color: #f5fffd;
+}
+
+.app-shell {
+  background: transparent;
+}
+
+.sidebar {
+  border-inline-end-color: #22323e;
+  background:
+    linear-gradient(180deg, rgb(16 27 40 / 98%), rgb(11 17 24 / 99%)), #101b28;
+  box-shadow: 12px 0 34px rgb(0 0 0 / 12%);
+}
+
+.brand-lockup {
+  border-block-end-color: #243643;
+}
+
+.brand-mark {
+  border: 1px solid rgb(25 198 180 / 35%);
+  border-radius: 9px;
+  background: linear-gradient(145deg, #173a3b, #142631);
+  color: #54e5d1;
+  box-shadow: inset 0 0 18px rgb(25 198 180 / 10%);
+}
+
+.brand-name {
+  color: #edf5f6;
+}
+
+.brand-caption,
+.nav-label {
+  color: #81939d;
+}
+
+.nav-label {
+  letter-spacing: 0.16em;
+  font-size: 10px;
+}
+
+.nav-item {
+  min-height: 43px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #a7b7bf;
+  font-size: 13px;
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
+}
+
+.nav-item:hover {
+  background: rgb(255 255 255 / 4%);
+  color: #e9f4f4;
+  transform: translateX(2px);
+}
+
+.nav-item.active {
+  border-color: rgb(25 198 180 / 15%);
+  background: linear-gradient(
+    90deg,
+    rgb(25 198 180 / 13%),
+    rgb(25 198 180 / 3%)
+  );
+  color: #71e2d2;
+}
+
+html[dir="rtl"] .nav-item:hover {
+  transform: translateX(-2px);
+}
+
+.nav-item.active::before {
+  inset-block: 9px;
+  width: 3px;
+  border-radius: 3px;
+  background: #19c6b4;
+  box-shadow: 0 0 12px rgb(25 198 180 / 60%);
+  transform: scaleY(1);
+  transition: transform var(--motion-medium) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.topbar {
+  border-block-end-color: rgb(66 88 101 / 45%);
+  background: rgb(11 16 21 / 84%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+.breadcrumb {
+  color: #82949e;
+  font-size: 12px;
+}
+
+.breadcrumb-current {
+  color: #e3edef;
+}
+
+.system-pill,
+.language-toggle,
+.mobile-menu-button {
+  border-color: #2b3d49;
+  border-radius: 7px;
+  background: #131e27;
+  color: #b5c5cb;
+  font-size: 11px;
+  transition:
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
+}
+
+.system-pill {
+  background: #12282a;
+  color: #7de1d0;
+}
+
+.language-toggle:hover,
+.mobile-menu-button:hover {
+  border-color: #19a99c;
+  background: #173033;
+  color: #75e6d4;
+}
+
+.status-dot {
+  background: #e6ba71;
+}
+
+.main-content {
+  padding-block-start: clamp(24px, 3.2vw, 42px);
+  animation: command-entrance var(--motion-entrance)
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.main-content > section,
+.main-content > article {
+  animation: command-entrance var(--motion-entrance)
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.main-content > :nth-child(2) {
+  animation-delay: 35ms;
+}
+
+.main-content > :nth-child(3) {
+  animation-delay: 70ms;
+}
+
+.main-content > :nth-child(4) {
+  animation-delay: 105ms;
+}
+
+.main-content > :nth-child(5) {
+  animation-delay: 140ms;
+}
+
+.eyebrow,
+.sensor-center-section-kicker {
+  color: #57d8c0;
+  font-size: 10px;
+}
+
+.page-title {
+  color: #edf4f6;
+  font-size: clamp(25px, 2.8vw, 34px);
+  letter-spacing: -0.045em;
+}
+
+.page-description {
+  color: #93a6af;
+  font-size: 13px;
+}
+
+.panel,
+.summary-card,
+.sector-details-panel,
+.sector-legend,
+.sector-preview-status {
+  border-color: #2b3b47;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #15212b, #111a23);
+  box-shadow: var(--shadow-card);
+}
+
+.panel-heading {
+  border-block-end-color: #293a46;
+}
+
+.panel-title,
+.summary-value,
+.sector-analysis-panel .panel-title,
+.sector-details-title,
+.sector-legend-title {
+  color: #e8f1f3;
+}
+
+.panel-subtitle,
+.summary-note,
+.sector-analysis-panel .panel-subtitle,
+.sector-details-sector {
+  color: #91a3ad;
+}
+
+.panel-title {
+  font-size: 14px;
+}
+
+.panel-subtitle {
+  font-size: 11px;
+}
+
+.summary-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 112px;
+  padding: 16px;
+}
+
+.summary-card::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #19c6b4, transparent 70%);
+  content: "";
+  opacity: 0.65;
+}
+
+.summary-label {
+  color: #9aabb3;
+  font-size: 11px;
+}
+
+.summary-symbol {
+  color: #55d3c0;
+}
+
+.summary-value {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-note {
+  font-size: 11px;
+}
+
+.dashboard-data-status,
+.notice,
+.sector-analysis-notice {
+  border-color: #2b414b;
+  background: #13222b;
+  color: #afc1c6;
+}
+
+.dashboard-data-status-copy h2,
+.dashboard-data-status-copy p,
+.dashboard-data-status-copy .dashboard-data-status-boundary,
+.data-state-title,
+.data-state-copy {
+  color: inherit;
+}
+
+.notice-warning,
+.demo-badge {
+  border-color: rgb(230 186 113 / 28%);
+  background: #28251d;
+  color: #e2c58f;
+}
+
+.page-footer {
+  border-block-start-color: #2a3944;
+  color: #778a94;
+}
+
+.sector-analysis-screen {
+  margin-block-start: clamp(28px, 4vw, 48px);
+}
+
+.sector-analysis-panel {
+  border-color: #2b3b47;
+  background: #111a23;
+}
+
+.sector-analysis-panel .panel-heading {
+  border-block-end-color: #293a46;
+}
+
+.sector-analysis-controls {
+  flex-wrap: wrap;
+}
+
+.sector-resolution-label {
+  color: #aab9bf;
+  font-size: 11px;
+}
+
+.sector-resolution-select {
+  border-color: #3a505d;
+  border-radius: 6px;
+  background: #15232d;
+  color: #e4eef0;
+}
+
+.sector-map-field {
+  fill: #111d27;
+  stroke: #39505c;
+}
+
+.sector-map-sector:nth-of-type(even) .sector-map-shape {
+  fill: #172630;
+}
+
+.sector-map-shape {
+  fill: #13212b;
+  stroke: #263a46;
+  transition:
+    fill var(--motion-medium) ease,
+    stroke var(--motion-medium) ease,
+    fill-opacity var(--motion-medium) ease;
+}
+
+.sector-map-sector:hover .sector-map-shape {
+  fill: #20403e;
+}
+
+.sector-map-shape.selected {
+  fill: #126d68;
+  stroke: #42d9c7;
+  filter: drop-shadow(0 0 7px rgb(25 198 180 / 30%));
+}
+
+.sector-map-label {
+  fill: #b7c8ce;
+  font-variant-numeric: tabular-nums;
+}
+
+.sector-map-label.selected {
+  fill: #f1fffc;
+}
+
+.sector-map-ring {
+  stroke: #39515c;
+}
+
+.sector-map-reference-arm {
+  transform-box: view-box;
+  transform-origin: center;
+  transform: rotate(24deg);
+}
+
+.sector-map-reference-arm.is-simulating {
+  animation: pivot-arm-sweep 42s linear infinite;
+}
+
+.sector-map-reference-arm line {
+  stroke: #56d8c4;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px rgb(25 198 180 / 46%));
+}
+
+.sector-map-reference-arm circle {
+  fill: #122b31;
+  stroke: #70e4d3;
+}
+
+.sector-map-sweep {
+  fill: none;
+  stroke: rgb(66 217 197 / 25%);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.sector-map-pivot {
+  fill: #19c6b4;
+  stroke: #d7fff8;
+  filter: drop-shadow(0 0 8px rgb(25 198 180 / 55%));
+}
+
+.sector-map-pivot-core {
+  fill: #09201e;
+}
+
+.sector-details-panel,
+.sector-legend,
+.sector-preview-status {
+  padding: 17px;
+  background: #15212b;
+}
+
+.sector-detail-row {
+  border-block-start-color: #2a3b47;
+}
+
+.sector-detail-row dt,
+.sector-detail-row dd,
+.sector-legend-row,
+.sector-preview-status > p:last-child {
+  color: #a6b6bd;
+}
+
+.sector-detail-row,
+.sector-legend-row {
+  font-size: 11px;
+}
+
+.sector-detail-row .sector-detail-status {
+  color: #78ccdf;
+}
+
+.sector-legend-swatch {
+  border-color: #55707b;
+  background: #1b303a;
+}
+
+.sector-legend-swatch.selected {
+  border-color: #42d9c7;
+  background: #126d68;
+}
+
+.sector-legend-swatch.pivot {
+  background: #19c6b4;
+}
+
+.sector-preview-selected,
+.sector-preview-state strong {
+  color: #e8f4f3;
+}
+
+.sector-preview-state {
+  border-block-start-color: #30434e;
+}
+
+.sector-preview-state span {
+  color: #94a8b0;
+}
+
+.pivot-simulation-control {
+  display: grid;
+  gap: 5px;
+  min-width: 176px;
+}
+
+.pivot-simulation-label {
+  color: #8ca2aa;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pivot-simulation-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid rgb(25 198 180 / 42%);
+  border-radius: 6px;
+  background: rgb(25 198 180 / 9%);
+  color: #80e6d6;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 650;
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
+}
+
+.pivot-simulation-button:hover:not(:disabled) {
+  border-color: #42d9c7;
+  background: rgb(25 198 180 / 17%);
+  transform: translateY(-1px);
+}
+
+.pivot-simulation-button[aria-pressed="true"] {
+  background: #174440;
+  color: #a5f2e4;
+}
+
+.pivot-simulation-button:disabled {
+  border-color: #3b4b55;
+  background: #1a242c;
+  color: #9aa8ad;
+  cursor: not-allowed;
+}
+
+.sensor-center-overview {
+  border-color: #2b414a;
+  border-radius: 8px;
+  background: #131f28;
+}
+
+.sensor-center-overview-heading h2 {
+  color: #e7f0f2;
+}
+
+.sensor-center-overview-heading > p,
+.sensor-state-legend-label,
+.sensor-validity-scope {
+  color: #9aabb2;
+}
+
+.sensor-center-description {
+  font-size: 12px;
+}
+
+.sensor-center-overview-heading > p {
+  font-size: 11px;
+}
+
+.sensor-modality-index {
+  border-color: #2b3f4a;
+  background: #111b24;
+  box-shadow: var(--shadow-card);
+}
+
+.sensor-modality-tab {
+  border-color: transparent;
+  color: #b1c0c6;
+}
+
+.sensor-modality-tab:hover {
+  background: #192833;
+  color: #e8f3f4;
+}
+
+.sensor-modality-tab.is-selected {
+  border-color: rgb(25 198 180 / 34%);
+  background: linear-gradient(
+    115deg,
+    rgb(25 198 180 / 15%),
+    rgb(25 198 180 / 4%)
+  );
+  color: #8ce8d9;
+}
+
+.sensor-modality-tab.is-selected > svg,
+.sensor-modality-tab.is-selected .sensor-modality-tab-indicator {
+  color: #42d9c7;
+  background: #42d9c7;
+}
+
+.sensor-modality-tab-copy small {
+  color: #8b9da6;
+  font-size: 10px;
+}
+
+.sensor-modality-tab-copy strong {
+  font-size: 11px;
+}
+
+.sensor-workspace[data-modality="thermal"] {
+  border-color: rgb(66 217 245 / 36%);
+  box-shadow:
+    0 0 0 1px rgb(66 217 245 / 5%),
+    var(--shadow-card);
+}
+
+.sensor-workspace[data-modality="thermal"] .sensor-workspace-icon {
+  color: #68d8f1;
+}
+
+.sensor-workspace[data-modality="rgb"] .sensor-workspace-icon {
+  color: #66d8bf;
+}
+
+.sensor-metadata-panel {
+  border-inline-start-color: #2c414b;
+  background: #121e27;
+}
+
+.sensor-metadata-heading h3,
+.sensor-guidance-panel h3 {
+  color: #e4eef0;
+}
+
+.sensor-metadata-heading {
+  border-block-end-color: #2a3b46;
+}
+
+.sensor-metadata-row {
+  border-block-end-color: #293a45;
+}
+
+.sensor-metadata-row dt {
+  color: #91a4ad;
+}
+
+.sensor-metadata-row dd {
+  color: #d6e2e5;
+  font-size: 11px;
+}
+
+.sensor-metadata-row dt {
+  font-size: 10px;
+}
+
+.sensor-metadata-row code {
+  color: #76ddcb;
+}
+
+.sensor-state-badge {
+  border-color: #3b505c;
+  background: #192832;
+  color: #c1d0d5;
+}
+
+.sensor-state-badge--received {
+  border-color: rgb(84 214 160 / 32%);
+  background: #16352f;
+  color: #8de4b9;
+}
+
+.sensor-state-badge--unavailable,
+.sensor-state-badge--missing {
+  border-color: rgb(230 186 113 / 32%);
+  background: #332c20;
+  color: #e7c888;
+}
+
+.sensor-guidance-panel > p {
+  color: #a5b7bd;
+}
+
+.sensor-guidance-panel > .sensor-guidance-boundary {
+  background: #173033;
+  color: #b7d6d2;
+}
+
+.analysis-lab-navigation,
+.scientific-reports-controls {
+  border-color: #2b3b47;
+  border-radius: 8px;
+  background: #121c25;
+  box-shadow: var(--shadow-card);
+}
+
+.analysis-lab-tab {
+  border-radius: 6px;
+  color: #aebdc3;
+}
+
+.analysis-lab-tab:hover {
+  background: #1a2934;
+  color: #e4eff1;
+}
+
+.analysis-lab-tab.is-active {
+  border-color: rgb(25 198 180 / 34%);
+  background: #173333;
+  color: #83e3d3;
+}
+
+.analysis-lab-tab.is-active svg {
+  color: #42d9c7;
+}
+
+.analysis-lab-tab {
+  font-size: 11px;
+}
+
+.analysis-lab-hero-copy > p:last-child {
+  font-size: 12px;
+}
+
+.analysis-lab-detail-panel,
+.analysis-lab-explorer,
+.analysis-lab-detection-workspace,
+.analysis-lab-evaluation-record,
+.analysis-lab-sample-entry,
+.analysis-lab-input-entry,
+.analysis-lab-record,
+.analysis-lab-field-note,
+.analysis-lab-dataset-strip,
+.analysis-lab-linkage,
+.analysis-lab-status-copy,
+.analysis-lab-empty {
+  border-color: #2a3e49;
+  background-color: #14212b;
+  color: #d4e0e3;
+}
+
+.analysis-lab-input-entry:hover,
+.analysis-lab-input-entry.is-selected,
+.analysis-lab-sample-entry:hover,
+.analysis-lab-sample-entry.is-selected {
+  border-color: rgb(25 198 180 / 48%);
+  background: #183137;
+}
+
+.analysis-lab-table-wrap {
+  border-color: #2b404a;
+}
+
+.analysis-lab-table th {
+  border-block-end-color: #324550;
+  background: #192833;
+  color: #aebfc5;
+}
+
+.analysis-lab-table td {
+  border-block-end-color: #273943;
+  color: #c4d2d7;
+}
+
+.analysis-lab-table code,
+.analysis-lab-value code {
+  color: #7be0cf;
+}
+
+.scientific-reports-hero,
+.analysis-lab-hero,
+.acquisition-hero,
+.sensor-center-hero {
+  border-color: #2a444e;
+  border-radius: 10px;
+  background-color: #101b28;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 20%);
+}
+
+.scientific-reports-hero {
+  background-image:
+    radial-gradient(ellipse at 86% 20%, rgb(25 198 180 / 12%), transparent 36%),
+    linear-gradient(140deg, #101b28, #10191f);
+}
+
+.scientific-reports-hero-aside {
+  border-color: rgb(25 198 180 / 31%);
+  background: rgb(25 198 180 / 8%);
+  color: #82e4d3;
+}
+
+.scientific-reports-selector legend,
+.scientific-reports-selector label {
+  color: #c4d0d5;
+}
+
+.scientific-reports-selector input {
+  accent-color: #19c6b4;
+}
+
+.scientific-reports-empty {
+  border-color: #2d4b52;
+  border-inline-start-color: #19c6b4;
+  border-radius: 7px;
+  background: #14282e;
+  color: #d7e8e7;
+}
+
+.scientific-reports-empty svg {
+  color: #63d8c6;
+}
+
+.scientific-reports-empty p {
+  color: #a4b9bd;
+}
+
+.scientific-report-section {
+  border-color: #2b3d48;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #15212b, #111a23);
+  color: #dce7ea;
+  box-shadow: var(--shadow-card);
+}
+
+.scientific-report-heading {
+  border-block-end-color: #2e414b;
+}
+
+.scientific-report-heading > span {
+  border-color: rgb(25 198 180 / 36%);
+  background: #173333;
+  color: #71dfce;
+}
+
+.scientific-report-heading h3,
+.scientific-report-section > h4 {
+  color: #e6f0f2;
+}
+
+.scientific-report-intro,
+.scientific-report-note,
+.scientific-report-empty,
+.scientific-report-status-line {
+  color: #a2b3ba;
+}
+
+.scientific-report-crops,
+.scientific-report-record-list li {
+  color: #c4d3d7;
+}
+
+.scientific-report-capabilities > div,
+.scientific-report-counts,
+.scientific-report-table-wrap {
+  border-color: #2b3f49;
+  background: #14212b;
+}
+
+.scientific-report-capabilities > div {
+  border-block-start-color: #19c6b4;
+}
+
+.scientific-report-capabilities strong,
+.scientific-report-table td {
+  color: #d7e3e6;
+}
+
+.scientific-report-capabilities p,
+.scientific-report-table small,
+.scientific-report-counts p,
+.scientific-report-gaps {
+  color: #9cafb6;
+}
+
+.scientific-report-table th {
+  border-block-end-color: #30434e;
+  background: #1b2b36;
+  color: #b8c8ce;
+}
+
+.scientific-report-table td {
+  border-block-end-color: #293a45;
+  font-size: 10px;
+}
+
+.scientific-report-table code,
+.scientific-report-record-list code,
+.scientific-report-counts strong {
+  color: #66dbc8;
+}
+
+.scientific-report-counts {
+  border-radius: 6px;
+}
+
+.scientific-report-record-list li {
+  border-color: #2c414a;
+  background: #14212b;
+}
+
+.scientific-report-note {
+  border-inline-start-color: #19c6b4;
+  background: #173033;
+}
+
+.scientific-report-caveat {
+  border-color: rgb(230 186 113 / 28%);
+  border-inline-start-color: #d8ad67;
+  background: #2b281f;
+  color: #e3c991;
+}
+
+.decision-evidence-overview,
+.decision-sector-workspace,
+.decision-support-matrix {
+  border-color: #2b414b;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #111c25, #101820);
+}
+
+.decision-hero {
+  background: radial-gradient(
+    ellipse at 92% 10%,
+    rgb(25 198 180 / 9%),
+    transparent 36%
+  );
+}
+
+.decision-sector-button {
+  border-radius: 6px;
+}
+
+.mobile-overlay {
+  background: rgb(3 8 12 / 72%);
+  backdrop-filter: blur(4px);
+}
+
+.skip-link {
+  background: #19c6b4;
+  color: #081916;
+}
+
+.pivot-simulation-button:focus-visible,
+.nav-item:focus-visible,
+.analysis-lab-tab:focus-visible,
+.sensor-modality-tab:focus-visible {
+  outline: 2px solid #42d9f5;
+  outline-offset: 3px;
+}
+
+@keyframes command-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pivot-arm-sweep {
+  from {
+    transform: rotate(24deg);
+  }
+
+  to {
+    transform: rotate(384deg);
+  }
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    border-inline-end-color: #2c404b;
+    background: linear-gradient(180deg, #101b28, #0b1118);
+  }
+
+  .mobile-menu-button,
+  .sidebar-close {
+    border-radius: 7px;
+  }
+
+  .main-content {
+    padding-block-start: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .main-content {
+    padding-inline: 12px;
+  }
+
+  .topbar {
+    padding-inline: 9px;
+  }
+
+  .breadcrumb {
+    gap: 5px;
+  }
+
+  .topbar-controls {
+    gap: 6px;
+  }
+
+  .system-pill {
+    min-height: 30px;
+  }
+
+  .pivot-simulation-control {
+    width: 100%;
+  }
+
+  .pivot-simulation-button {
+    min-height: 40px;
+  }
+
+  .sector-analysis-controls {
+    width: 100%;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .sector-map-reference-arm.is-simulating {
+    animation: none !important;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: #fff;
+    color: #17272b;
+  }
+
+  .main-content > section,
+  .main-content > article,
+  .main-content {
+    animation: none !important;
+  }
+
+  .scientific-reports {
+    color: #17272b;
+  }
+
+  .scientific-reports-hero,
+  .scientific-report-section {
+    border-color: #cbd6d8;
+    background: #fff;
+    color: #17272b;
+    box-shadow: none;
+  }
+
+  .scientific-reports-hero h2,
+  .scientific-report-heading h3,
+  .scientific-report-section > h4,
+  .scientific-report-capabilities strong,
+  .scientific-report-table td {
+    color: #17272b;
+  }
+
+  .scientific-reports-hero-copy > p:last-child,
+  .scientific-report-intro,
+  .scientific-report-note,
+  .scientific-report-empty,
+  .scientific-report-capabilities p,
+  .scientific-report-table small,
+  .scientific-report-status-line,
+  .scientific-report-gaps {
+    color: #44565c;
+  }
+
+  .scientific-reports-hero-aside,
+  .scientific-reports-empty,
+  .scientific-report-capabilities > div,
+  .scientific-report-counts,
+  .scientific-report-table-wrap,
+  .scientific-report-record-list li {
+    border-color: #d3dddf;
+    background: #f5f8f8;
+    color: #25393e;
+  }
+
+  .scientific-report-heading {
+    border-block-end-color: #d3dddf;
+  }
+
+  .scientific-report-table th {
+    border-block-end-color: #d3dddf;
+    background: #edf2f3;
+    color: #33484d;
+  }
+
+  .scientific-report-table td {
+    border-block-end-color: #e0e7e8;
+  }
+}

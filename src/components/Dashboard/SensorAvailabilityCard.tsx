@@ -30,7 +30,7 @@ export function SensorAvailabilityCard({
           </span>
           <Radio className="summary-symbol" size={16} aria-hidden="true" />
         </div>
-        <div className="summary-value">0</div>
+        <div className="summary-value">{t("status.notConnected")}</div>
         <div className="summary-note">{t("sensors.noConnectedSensors")}</div>
       </article>
     );

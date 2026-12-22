@@ -13,6 +13,7 @@
     "field": "Field Monitoring",
     "sectors": "Sector Analysis",
     "sensors": "Sensor Monitoring",
+    "acquisition": "Multimodal Acquisition",
     "analysis": "Data Analysis",
     "decisions": "Decision Support",
     "reports": "Reports",
@@ -32,19 +33,66 @@
     "breadcrumb": "Breadcrumb",
     "switchLanguage": "Switch to Arabic"
   },
+  "demo": {
+    "loadButton": "Load synthetic scenario",
+    "resetButton": "Exit demo",
+    "activeTitle": "Synthetic scenario active",
+    "activeDescription": "Only isolated demonstration records are shown. Session acquisition records are unchanged and hidden until demo mode is exited.",
+    "synthetic": "SYNTHETIC DEMO",
+    "acquisitionReadOnly": "The synthetic scenario is read-only. Exit demo mode to return to the session acquisition workspace; no session records are changed.",
+    "reportNotice": "This report contains isolated synthetic demonstration records. They are not real sensor observations, validated detections, or field findings."
+  },
   "dashboard": {
-    "title": "Overview",
+    "title": "Dashboard",
     "eyebrow": "Precision Agriculture Monitoring",
     "subtitle": "A research demonstration environment for center-pivot field monitoring and data-quality assessment.",
     "monitoringSummary": "Monitoring summary",
+    "dataStatusTitle": "Observation data status",
+    "dataStatusUnavailable": "No observation data is available in this interface.",
+    "dataStatusBoundary": "Without observations, pest presence or absence cannot be inferred.",
+    "sectorPreviewTitle": "Sector analysis preview",
+    "sectorPreviewDescription": "Explore the field-sector layout. No observation layer is currently available.",
+    "sectorPreviewDiagramLabel": "Conceptual center-pivot field divided into {{count}} sectors. No observation data is shown.",
+    "sectorPreviewLayout": "{{count}}-sector field layout",
+    "openSectorAnalysis": "Open sector analysis",
     "otherSections": "System sections",
     "fieldMonitoring": "Field monitoring",
-    "fieldUnavailable": "No pivot system connected",
+    "fieldUnavailable": "No field observation source is configured",
     "pivotSystemStatus": "Pivot system status",
     "pivotUnavailable": "No live status data available",
     "sectorsUnavailable": "No sector configuration loaded",
     "sensorAvailability": "Sensor availability",
-    "qualityUnavailable": "No data available to assess quality"
+    "qualityUnavailable": "No data available to assess quality",
+    "recordManifest": "Session record manifest",
+    "metrics": {
+      "events": "Acquisition events",
+      "inputs": "Input records",
+      "inputSets": "Sample input sets",
+      "datasets": "Datasets"
+    },
+    "sessionReadout": {
+      "label": "Active record source",
+      "sessionOnly": "Current session",
+      "disclaimer": "Session-only records; no connected hardware is represented.",
+      "sectorResolution": "Sector configuration",
+      "sectors": "{{count}} relative sectors"
+    },
+    "fieldKicker": "SPATIAL CONTEXT",
+    "fieldTitle": "Pivot-relative sector view",
+    "evidenceKicker": "SAMPLE MATERIAL",
+    "evidenceTitle": "RGB and thermal examples",
+    "evidenceSupplied": "Input references supplied",
+    "evidenceReferenceOnly": "Opaque references do not provide image payloads for preview.",
+    "demoVisual": {
+      "rgbTitle": "RGB visual placeholder",
+      "rgbDescription": "Synthetic illustration; not a captured field image.",
+      "rgbAlt": "Synthetic illustrative RGB field artwork, not a sensor capture.",
+      "candidate": "Candidate {{candidate}}",
+      "thermalTitle": "Thermal-style illustration",
+      "thermalDescription": "Synthetic visualization only; not a thermogram. Demo metadata declares a visualized representation and unknown calibration.",
+      "thermalAlt": "Synthetic thermal-style artwork, not thermal sensor data.",
+      "caveat": "These local visual assets are illustrative only. No temperature values, sensor readings, or field measurements are encoded."
+    }
   },
   "status": {
     "simulationMode": "Simulation environment",
@@ -52,7 +100,8 @@
     "notConnected": "Not connected",
     "notConfigured": "Not configured",
     "notEvaluated": "Not evaluated",
-    "unavailable": "Unavailable"
+    "unavailable": "Unavailable",
+    "noPhysicalControl": "No physical machine control"
   },
   "sensors": {
     "title": "Sensor monitoring",
@@ -72,11 +121,241 @@
     "windSpeed": "Wind speed",
     "windDirection": "Wind direction"
   },
+  "sensorCenter": {
+    "title": "Multimodal Sensor Monitoring",
+    "eyebrow": "SENSOR INPUT OBSERVATORY",
+    "description": "Inspect supplied sensor-input records and modality metadata. This workspace does not represent live acquisition or verify hardware connectivity.",
+    "sourceStatusLabel": "Acquisition display",
+    "noLiveAcquisition": "No live acquisition is represented.",
+    "overviewKicker": "INPUT STATUS",
+    "overviewTitle": "Declared input availability",
+    "overviewDescription": "These states describe supplied records, not the connection status of physical devices.",
+    "availabilityLabel": "Availability states",
+    "modalityNavigation": "Sensor input modalities",
+    "workspaceKicker": "INPUT INSPECTOR",
+    "metadataKicker": "RECORD DETAILS",
+    "metadataTitle": "Input metadata",
+    "guidanceTitle": "Interpretation boundary",
+    "emptyKicker": "NO DATA LOADED",
+    "emptyTitle": "No input records available",
+    "emptyDescription": "No SensorInput records were supplied for this modality. This view does not generate images or readings.",
+    "inputRecordsTitle": "Supplied input records",
+    "inputRecordsDescription": "Only supplied records are listed. IDs and timestamps do not establish synchronization or spatial alignment.",
+    "metadataIntegrityNote": "Availability, declared validity, and provenance are separate attributes. No pest presence, absence, synchronization, spatial alignment, or treatment authorization is inferred.",
+    "validityScope": "Declared validity describes input integrity, not scientific validation or analysis eligibility.",
+    "modalities": {
+      "rgb": "RGB imaging",
+      "thermal": "Thermal imaging and samples",
+      "uv": "UV imaging and samples",
+      "position": "Position inputs",
+      "motion": "Motion inputs",
+      "other": "Other inputs"
+    },
+    "inputKinds": {
+      "image_frame": "Image frame",
+      "sensor_sample": "Sensor sample"
+    },
+    "availability": {
+      "received": "Received",
+      "unavailable": "Unavailable",
+      "missing": "Missing"
+    },
+    "validity": {
+      "valid": "Declared valid",
+      "invalid": "Declared invalid",
+      "unassessed": "Unassessed"
+    },
+    "provenance": {
+      "synthetic": "Synthetic demonstration",
+      "realSensor": "Real sensor (declared provenance)",
+      "manual": "Manual",
+      "unknown": "Unknown"
+    },
+    "states": {
+      "noInputRecords": "No records",
+      "multipleInputStates": "Multiple input states",
+      "notApplicable": "Not applicable for this input",
+      "notProvided": "Not provided"
+    },
+    "metadata": {
+      "inputId": "Input identifier",
+      "inputKind": "Input kind",
+      "modality": "Modality",
+      "availability": "Data availability",
+      "validity": "Declared validity",
+      "provenance": "Data provenance",
+      "sensorId": "Declared sensor ID",
+      "timestamp": "Declared timestamp",
+      "imageWidth": "Image width (pixels)",
+      "imageHeight": "Image height (pixels)",
+      "format": "Declared format",
+      "encoding": "Declared encoding",
+      "declaredUnit": "Declared unit",
+      "declaredSector": "Declared sector ID",
+      "declaredPivotAngle": "Declared pivot angle",
+      "opaquePayloadReference": "Opaque payload reference"
+    },
+    "thermal": {
+      "guidanceTitle": "THERMAL DATA INTERPRETATION",
+      "representation": "Thermal representation",
+      "calibration": "Calibration status",
+      "emissivity": "Declared emissivity",
+      "radiometricNote": "A radiometric representation denotes measurement-oriented thermal information, as declared in the input metadata.",
+      "visualizedNote": "A visualized thermal image may not retain the original temperature information.",
+      "metadataNote": "Representation and calibration values are declarations only. Calibration is not independently verified.",
+      "sensorSampleNote": "Thermal sensor samples are distinct from image frames; image representation, calibration, and emissivity fields do not apply to a sample.",
+      "scientificBoundary": "Thermal imagery or plant temperature alone does not confirm insect presence. Missing input is not evidence of pest absence.",
+      "representations": {
+        "radiometric": "Radiometric (declared)",
+        "visualized": "Visualized (declared)",
+        "unknown": "Unknown",
+        "notProvided": "Not provided",
+        "notApplicable": "Not applicable to a sensor sample"
+      },
+      "calibrationStates": {
+        "calibrated": "Calibrated (declared)",
+        "uncalibrated": "Uncalibrated (declared)",
+        "unknown": "Unknown",
+        "notProvided": "Not provided",
+        "notApplicable": "Not applicable to a sensor sample"
+      }
+    },
+    "guidance": {
+      "rgb": "RGB image frames are not previewed from opaque payload references. Image frames and scalar sensor samples remain distinct.",
+      "thermal": "Thermal metadata is shown only when supplied with an input record.",
+      "uv": "UV inputs may be images or sensor samples. UV modality alone does not identify insects or imply an insect-attraction system.",
+      "position": "Position values are not derived from sector IDs, pivot angles, timestamps, or opaque payload references. No spatial alignment is inferred.",
+      "motion": "Motion values or pivot movement are not synthesized. IDs and timestamps do not establish synchronization.",
+      "other": "Only declared input metadata is shown. Unspecified modality semantics are not inferred."
+    }
+  },
+  "acquisition": {
+    "eyebrow": "SIMULATED DRAFT ACQUISITION",
+    "title": "Multimodal Acquisition Workspace",
+    "description": "Assemble draft RGB and thermal image-frame records using declared metadata and opaque input references.",
+    "simulationLabel": "Simulated demonstration records",
+    "noHardware": "No physical sensors are connected or controlled.",
+    "scientificBoundary": "This workflow creates in-memory simulated drafts only. It does not capture measurements, verify hardware, establish synchronization or spatial association, or create scientific outputs.",
+    "formLabel": "Multimodal acquisition draft form",
+    "experimentKicker": "EXPERIMENT DEFINITION",
+    "experimentTitle": "Dataset and acquisition identifiers",
+    "inputsKicker": "DECLARED IMAGE INPUTS",
+    "inputsTitle": "Image-frame metadata",
+    "syntheticProvenance": "All created records are marked synthetic",
+    "inputReferenceBoundary": "Input references are opaque identifiers entered by the user. No file is uploaded, opened, or previewed.",
+    "thermalBoundary": "Thermal representation and calibration are declarations only. Radiometric representation preserves measurement-oriented thermal information; visualized imagery may not retain original temperature information. Thermal imagery alone does not confirm pest presence.",
+    "draftOnlyNotice": "Draft assembly only. No finalization, model inference, field validation, or physical operation is performed.",
+    "experimentModes": {
+      "rgb_only": "RGB image frame only",
+      "thermal_only": "Thermal image frame only",
+      "rgb_thermal": "RGB and thermal image frames"
+    },
+    "fields": {
+      "datasetId": "Dataset identifier",
+      "datasetVersion": "Dataset content version",
+      "sampleId": "Sample identifier",
+      "eventId": "Acquisition event identifier",
+      "acquisitionSessionId": "Acquisition session identifier",
+      "inputSetId": "Sample input-set identifier",
+      "eventTimestamp": "Declared event timestamp",
+      "eventTimestampHint": "Enter an ISO 8601 value. This is user-declared event metadata.",
+      "inputId": "Sensor input identifier",
+      "eventInputId": "Event-input relationship identifier",
+      "payloadReference": "Opaque image payload reference",
+      "payloadReferenceHint": "Optional opaque reference only. No file is uploaded or previewed.",
+      "sensorId": "Declared sensor identifier",
+      "sensorIdHint": "Metadata only; this does not imply a connected device.",
+      "inputTimestamp": "Declared input timestamp",
+      "inputTimestampHint": "Enter an ISO 8601 value; it is not captured from a sensor.",
+      "experimentMode": "Experiment mode",
+      "emissivityHint": "Optional declared value; contract range is greater than 0 and at most 1."
+    },
+    "inputs": {
+      "rgb": {
+        "title": "RGB image frame"
+      },
+      "thermal": {
+        "title": "Thermal image frame"
+      }
+    },
+    "inputKind": {
+      "imageFrame": "ImageFrameInput",
+      "imageFrameDescription": "Image reference and declared image metadata; no preview is generated.",
+      "scalarSampleTitle": "Scalar sensor sample:",
+      "scalarSampleBoundary": "A thermal SensorSampleInput is not a thermal image frame and cannot satisfy these image-frame experiment modes."
+    },
+    "actions": {
+      "assemble": "Validate and assemble draft"
+    },
+    "result": {
+      "assembled": "Draft sample assembled",
+      "blocked": "Draft assembly blocked",
+      "indeterminate": "Draft assembly is indeterminate",
+      "draftOnly": "The service returned a complete draft record set; no finalization or scientific assessment was performed.",
+      "referenceReadiness": "Reference graph status",
+      "finalizationNotAssessed": "Finalization eligibility remains not assessed."
+    },
+    "diagnostics": {
+      "title": "Assembly diagnostics",
+      "none": "No diagnostics were returned.",
+      "severity": {
+        "error": "Error",
+        "warning": "Warning",
+        "indeterminate": "Indeterminate"
+      },
+      "stages": {
+        "assembly": "Assembly validation",
+        "composition_validation": "Experiment composition",
+        "structural_validation": "Structural validation",
+        "identity_indexing": "Identity indexing",
+        "reference_resolution": "Reference resolution",
+        "relationship_consistency": "Relationship consistency"
+      },
+      "codes": {
+        "invalid_acquisition_event": "Acquisition event metadata is invalid.",
+        "invalid_draft_dataset": "A draft dataset with a sample list is required.",
+        "event_input_id_count_mismatch": "Provide one event-input relationship identifier for each image input.",
+        "sparse_sensor_input": "An image input entry is missing.",
+        "invalid_sensor_input_record": "An image input record is not an object.",
+        "sparse_event_input_id": "An event-input relationship identifier is missing.",
+        "context_length_mismatch": "Sector context does not match the number of input records.",
+        "sparse_context_entry": "A sector-context entry is missing.",
+        "input_missing": "This input is declared missing and does not satisfy the required image modality.",
+        "input_unavailable": "This input is declared unavailable and does not satisfy the required image modality.",
+        "input_invalid": "This input is declared invalid and does not satisfy the required image modality.",
+        "input_unassessed": "This input is unassessed and does not satisfy the required image modality.",
+        "input_kind_not_image_frame": "These experiment modes require image frames; scalar samples do not qualify.",
+        "unsupported_image_modality": "This image modality is not supported by the selected experiment mode.",
+        "incompatible_image_modality": "An image modality does not match the selected experiment mode.",
+        "required_valid_image_modality_missing": "The selected mode requires a received, declared-valid image frame for every required modality.",
+        "invalid_record_shape": "A supplied record does not match its declared contract.",
+        "sparse_collection_entry": "A record collection contains an empty entry.",
+        "invalid_identity": "A record identifier is missing or invalid.",
+        "duplicate_identity": "A record identifier is duplicated.",
+        "wrong_namespace_reference": "A reference points to a different record type.",
+        "missing_reference": "A referenced record was not found.",
+        "ambiguous_reference": "A reference matches more than one record.",
+        "invalid_reference_target": "A reference target is structurally invalid.",
+        "relationship_mismatch": "Declared records disagree about a relationship.",
+        "sector_resolution_context_unavailable": "Sector resolution context was not supplied for a declared sector.",
+        "duplicate_underlying_input": "The same sensor input is included more than once in an input set.",
+        "other": "The acquisition service returned a diagnostic."
+      }
+    }
+  },
   "dataQuality": {
     "title": "Data quality",
-    "description": "Quality cannot be assessed without incoming measurements.",
+    "description": "Declared input states are shown without estimating scientific quality.",
     "noMeasurements": "No data has been received to assess completeness, accuracy, or timeliness.",
-    "qualityNotice": "No estimated quality scores or completeness percentages are shown."
+    "qualityNotice": "No estimated quality scores or completeness percentages are shown.",
+    "suppliedRecords": "{{count}} input records are supplied; these declared states are not an independent quality assessment.",
+    "states": {
+      "received": "Received",
+      "unavailable": "Unavailable",
+      "missing": "Missing",
+      "invalid": "Declared invalid",
+      "unassessed": "Unassessed validity"
+    }
   },
   "visualization": {
     "title": "Center-pivot conceptual schematic",
@@ -94,7 +373,11 @@
   },
   "sectorAnalysis": {
     "title": "Sector analysis",
+    "pageEyebrow": "Field layout",
+    "pageTitle": "Sector Analysis",
+    "pageDescription": "Inspect the 8- or 16-sector layout and relative angles. No field observations or georeferenced data are available.",
     "subtitle": "Select a field sector to review its current observation and data status.",
+    "visualizationTitle": "Interactive sector map",
     "fieldDiagramLabel": "Conceptual center-pivot field divided into {{count}} selectable sectors. No observation data is shown.",
     "selectSector": "Select sector {{value}}",
     "resolutionLabel": "Sector resolution",
@@ -106,15 +389,22 @@
     "dataAvailability": "Data availability",
     "insufficientData": "Insufficient data",
     "dataProvenance": "Data provenance",
-    "noDataSource": "No physical sensor readings or synthetic demonstration dataset is loaded.",
+    "noDataSource": "No sector-level field observations are supplied. Acquisition records or synthetic examples do not establish pest presence.",
     "analysisStatus": "Analysis status",
     "analysisUnavailable": "Analysis unavailable",
     "relativeLocation": "Relative location",
     "relativeLocationValue": "Sector {{value}} · {{start}}°–{{end}}° clockwise from north",
     "legendTitle": "Map legend",
+    "sectorBoundaryLegend": "Sector geometry; observation data unavailable",
     "selectedSectorLegend": "Selected sector; highlight indicates selection only",
     "missingDataNotice": "No observation does not mean pests are absent. Missing data is not zero pest density.",
-    "decisionNotice": "This view is for monitoring only; it does not authorize treatment or control machinery."
+    "decisionNotice": "This view is for monitoring only; it does not authorize treatment or control machinery.",
+    "simulation": {
+      "label": "Visual simulation",
+      "play": "Start visual simulation",
+      "pause": "Pause visual simulation",
+      "reducedMotion": "Animation disabled by motion preference"
+    }
   },
   "analysis": {
     "trendTitle": "Monitoring trends",
@@ -128,13 +418,286 @@
     "sectorChartAccessibleLabel": "Synthetic illustrative comparison of four sectors.",
     "illustrativeIndex": "Index and bar lengths are illustrative and do not represent measurements."
   },
+  "analysisLab": {
+    "title": "Multimodal Data Analysis Lab",
+    "eyebrow": "RESEARCH ANALYSIS ENVIRONMENT",
+    "description": "Inspect supplied multimodal records, declared relationships, candidate outputs, annotations, and evaluation artifacts without generating scientific results.",
+    "dataSourceLabel": "Record source",
+    "noRecordsByDefault": "No records are connected to this view.",
+    "recordsSupplied": "Caller-supplied records are shown below.",
+    "navigationLabel": "Analysis workspaces",
+    "scientificBoundary": "No results are synthesized. Missing inputs or annotations do not establish pest absence; identifiers and timestamps alone do not prove synchronization or spatial alignment.",
+    "areas": {
+      "inputs": "Input inspection",
+      "samples": "Sample explorer",
+      "detections": "Detections and annotations",
+      "evaluation": "Model evaluation"
+    },
+    "states": {
+      "notProvided": "Not provided",
+      "notAssessed": "Not assessed",
+      "notAssigned": "Not assigned"
+    },
+    "provenance": {
+      "dataset": {
+        "real": "Real (declared)",
+        "synthetic": "Synthetic (declared)",
+        "mixed": "Mixed (declared)",
+        "unknown": "Unknown"
+      }
+    },
+    "inputs": {
+      "kicker": "MULTIMODAL INPUTS",
+      "title": "Input inspection",
+      "description": "Review image frames and sensor samples as separate input types. No payload previews or measurements are generated.",
+      "recordCount": "{{count}} input records",
+      "recordsTitle": "Records by modality",
+      "emptyTitle": "No records for this modality",
+      "emptyDescription": "No SensorInput records were supplied for the selected modality. This is not a statement about hardware availability or field conditions.",
+      "metadataKicker": "DECLARED INPUT METADATA",
+      "metadataTitle": "Selected input",
+      "selectRecord": "Select an input record to inspect its declared metadata."
+    },
+    "thermal": {
+      "sampleNotImage": "Sensor sample; image representation does not apply",
+      "scientificBoundary": "Radiometric or visualized representation and calibration are declared metadata, not independently verified measurements. Visualized thermal imagery may not retain original temperature information. Thermal patterns alone do not confirm insect presence.",
+      "emptyGuidance": "Radiometric and visualized image representations have different measurement implications. No thermal visualization or temperature reading is created here."
+    },
+    "samples": {
+      "kicker": "DATASET STRUCTURE",
+      "title": "Multimodal sample explorer",
+      "description": "Follow dataset samples, sample input sets, acquisition events, and event-input relationships as distinct declared records.",
+      "datasetCount": "{{count}} datasets",
+      "emptyTitle": "No dataset samples supplied",
+      "emptyDescription": "MultimodalDataset records are not connected to this view. Sample and event relationships cannot be assessed without supplied records.",
+      "dataset": "Dataset",
+      "version": "Content version",
+      "status": "Dataset status",
+      "provenance": "Dataset provenance",
+      "datasetStatus": {
+        "draft": "Draft",
+        "finalized": "Finalized"
+      },
+      "sampleRecord": "Sample record",
+      "sampleId": "Sample ID",
+      "sampleProvenance": "Sample provenance",
+      "split": "Declared data split",
+      "splits": {
+        "training": "Training",
+        "validation": "Validation",
+        "test": "Test"
+      },
+      "inputSetId": "Sample input-set ID",
+      "inputSets": "Sample input-set records",
+      "noInputSet": "No matching SampleInputSet record was supplied.",
+      "experimentModes": {
+        "rgb_only": "RGB-only declared",
+        "thermal_only": "Thermal-only declared",
+        "rgb_thermal": "RGB + Thermal declared"
+      },
+      "acquisitionEvent": "Declared acquisition event ID",
+      "acquisitionSession": "Acquisition session ID",
+      "eventTime": "Acquisition event timestamp",
+      "eventProvenance": "Event provenance",
+      "eventNotSupplied": "The referenced acquisition event is not among the supplied records.",
+      "eventInputAssociation": "Event-input relationship ID",
+      "sensorInputReference": "Referenced sensor input ID",
+      "associationEventId": "Relationship event ID",
+      "associationNotSupplied": "The event-input relationship record was not supplied.",
+      "sensorInputNotSupplied": "The referenced SensorInput record was not supplied.",
+      "associationEventMismatch": "This relationship declares a different event than the sample input set.",
+      "associationDeclarations": "Explicit association declarations",
+      "synchronization": "Synchronization status",
+      "spatialAssociation": "Spatial association status",
+      "synchronizationStates": {
+        "synchronized": "Declared synchronized",
+        "not_synchronized": "Declared not synchronized",
+        "unknown": "Unknown",
+        "insufficient_timing_information": "Insufficient timing information"
+      },
+      "spatialStates": {
+        "associated": "Declared associated",
+        "not_associated": "Declared not associated",
+        "unknown": "Unknown",
+        "insufficient_spatial_information": "Insufficient spatial information"
+      },
+      "referenceDiagnostics": "Reference-resolution report",
+      "noDiagnostics": "No reference-resolution diagnostics were supplied.",
+      "noDatasetReport": "No reference-resolution report was supplied for this dataset version.",
+      "diagnosticStages": {
+        "structural_validation": "Structural validation",
+        "identity_indexing": "Identity indexing",
+        "reference_resolution": "Reference resolution",
+        "relationship_consistency": "Relationship consistency"
+      },
+      "diagnosticSeverity": {
+        "error": "Error",
+        "indeterminate": "Indeterminate"
+      },
+      "blocksFinalization": "Blocks finalization",
+      "doesNotBlockFinalization": "Does not block finalization",
+      "referenceReadiness": {
+        "ready": "Reference graph ready",
+        "blocked": "Reference graph blocked",
+        "indeterminate": "Reference graph indeterminate"
+      },
+      "finalizationNotAssessed": "Reference graph readiness is not finalization eligibility; finalization eligibility remains not assessed."
+    },
+    "detections": {
+      "kicker": "CANDIDATE OUTPUTS",
+      "title": "Detection and classification workspace",
+      "description": "Inspect only supplied pipeline records. Candidate localization, optional classification, and annotation review remain separate.",
+      "runCount": "{{count}} pipeline runs",
+      "emptyTitle": "No detection runs supplied",
+      "emptyDescription": "No detection pipeline results, candidate boxes, or model classifications are connected to this view.",
+      "noResult": "No detection result is supplied for this pipeline run.",
+      "status": {
+        "completed": "Completed",
+        "unavailable": "Unavailable",
+        "failed": "Failed"
+      },
+      "completedWithoutCandidates": "This supplied run is marked completed with no candidate detections. This does not establish that insects are absent from the source field.",
+      "candidateId": "Candidate",
+      "boundingBox": "Normalized bounding box",
+      "detectionConfidence": "Detection confidence",
+      "classification": "Optional classification",
+      "classificationConfidence": "Classification confidence",
+      "noClassification": "No classification supplied",
+      "declaredClassLabel": "Supplied label; not independently verified",
+      "runInput": "Pipeline input",
+      "inputReference": "Input reference",
+      "inputProvenance": "Input provenance",
+      "modelMetadata": "Declared model metadata",
+      "modelMetadataBoundary": "Model metadata is descriptive only and does not establish that a model was trained or scientifically validated.",
+      "preprocessing": {
+        "not_started": "Preprocessing not started",
+        "completed": "Preprocessing completed",
+        "unavailable": "Preprocessing unavailable",
+        "failed": "Preprocessing failed"
+      },
+      "candidateDetections": "Candidate detections"
+    },
+    "groundTruth": {
+      "title": "Ground-truth annotation review",
+      "description": "Supplied annotation sets are shown as records; no association to the selected pipeline run is inferred.",
+      "noSets": "No ground-truth annotation sets supplied.",
+      "annotationCountUnavailable": "Annotation count unavailable for this review state.",
+      "annotationCount": "{{count}} annotations",
+      "declaredClass": "Declared class ID: {{classId}}",
+      "unresolvedClass": "Class reference unresolved",
+      "status": {
+        "not_reviewed": "Not reviewed",
+        "reviewed_complete": "Reviewed complete",
+        "reviewed_incomplete": "Reviewed incomplete",
+        "unavailable": "Unavailable",
+        "invalid": "Invalid"
+      }
+    },
+    "evaluation": {
+      "kicker": "EVALUATION RECORDS",
+      "title": "Model evaluation",
+      "description": "Inspect declared dataset splits and supplied evaluation metrics. Values are not calculated or verified by this workspace.",
+      "runCount": "{{count}} evaluation runs",
+      "emptyTitle": "No evaluation runs supplied",
+      "emptyDescription": "No model-evaluation records or metrics are connected. Performance cannot be assessed from the records currently available here.",
+      "evaluationId": "Evaluation record",
+      "model": "Model metadata",
+      "dataset": "Dataset and version",
+      "split": "Evaluation split",
+      "status": {
+        "not_started": "Not started",
+        "completed": "Completed",
+        "incomplete": "Incomplete",
+        "unavailable": "Unavailable",
+        "failed": "Failed"
+      },
+      "tp": "True positives",
+      "fp": "False positives",
+      "fn": "False negatives",
+      "metricsAreDeclared": "Counts and metric states are displayed as supplied; no matching, calculation, or independent verification is performed here.",
+      "metricsUnavailable": "No DetectionMetrics record references this evaluation ID; metric values are unavailable."
+    },
+    "metrics": {
+      "precision": "Precision",
+      "recall": "Recall",
+      "f1Score": "F1 score",
+      "noRecord": "No metric record",
+      "states": {
+        "calculated": "Calculated",
+        "undefined": "Undefined",
+        "not_calculated": "Not calculated",
+        "unavailable": "Unavailable"
+      },
+      "ratioNote": "Values are shown in the contract's [0, 1] scale."
+    }
+  },
   "sectors": {
     "sectorNumber": "Sector {{value}}"
   },
   "decisionSupport": {
-    "subtitle": "No decision rules or field data are connected in this demonstration.",
-    "unavailable": "Decision support is unavailable: no connected sensor data or trained model.",
-    "safetyNotice": "The system does not prescribe pesticides or authorize treatment, and cannot control a pump, PLC, pivot, or sprayer."
+    "eyebrow": "EVIDENCE REVIEW WORKSPACE",
+    "subtitle": "Review supplied acquisition and analysis records, their declared status, and the evidence still needed. This workspace does not produce a pest-control recommendation.",
+    "readinessLabel": "Evidence readiness",
+    "readiness": {
+      "no_records": "No records available",
+      "data_incomplete": "Data incomplete",
+      "awaiting_review": "Evidence awaiting review",
+      "reviewable_evidence": "Evidence available for scientific review",
+      "insufficient_evidence": "Insufficient evidence for a conclusion"
+    },
+    "safetyNotice": "Decision support is evidence review only. It does not recommend pesticides, authorize treatment, or control a pump, PLC, center pivot, or sprayer.",
+    "evidenceKicker": "SUPPLIED RECORDS",
+    "evidenceTitle": "Evidence availability by modality",
+    "source": {
+      "supplied": "Only supplied records are represented",
+      "none": "No records supplied"
+    },
+    "emptyTitle": "No evidence records available",
+    "emptyDescription": "Acquisition inputs, detection records, reviewed annotations, and evaluation artifacts have not been supplied to this workspace.",
+    "noModalityRecords": "No input records supplied",
+    "missingDataBoundary": "Missing or unavailable input does not establish pest absence. Invalid, unassessed, and unavailable states remain distinct.",
+    "sectorKicker": "PIVOT-RELATIVE REVIEW",
+    "sectorTitle": "Sector evidence review",
+    "sectorDescription": "Select a sector to inspect records linked by declared sector IDs and explicit record relationships.",
+    "sectorSelector": "Sector evidence selector",
+    "coordinateBoundary": "Sector angles are pivot-relative only. The review grid is not a geographic map; sector selection does not imply field georeferencing, synchronization, or spatial alignment.",
+    "multimodalBoundary": "RGB and Thermal records remain separate evidence inputs. Their shared event, IDs, or timestamps do not establish temporal synchronization or scientific equivalence.",
+    "sectorEvidencePresent": "Declared records linked",
+    "sectorEvidenceAbsent": "No linked sector records",
+    "selectedSector": "Selected sector",
+    "noSectorEvidence": "No records explicitly link to this sector. This is not evidence of pest absence.",
+    "noSectorModalityRecord": "No record for this modality is linked to the selected sector.",
+    "acquisitionEvents": "Linked acquisition events",
+    "datasetSamples": "Linked dataset samples",
+    "modelEvaluations": "Linked model-evaluation records",
+    "candidateDetections": "Candidate detection records",
+    "noDetectionRecords": "No candidate detection run is explicitly linked to this sector's inputs.",
+    "candidateId": "Candidate",
+    "declaredClassification": "Declared classification",
+    "humanReview": "Human annotation review status",
+    "noAnnotationRecords": "No ground-truth annotation record is explicitly linked to this sector's inputs.",
+    "reviewStatusBoundary": "Review statuses and reasons are displayed as supplied declarations; this interface does not verify or change them. No reviewer identity or separate review-note field is available in the current contracts.",
+    "classificationAndCounting": "Classification, counting, and density",
+    "classificationCountingBoundary": "A candidate detection is not a species identification. A supplied class label remains a declared classification; no counting or density-estimation result is available in the current records.",
+    "scientificStatesKicker": "SCIENTIFIC EVIDENCE STATES",
+    "scientificStatesTitle": "Evidence categories are not interchangeable",
+    "states": {
+      "candidateDetection": "Candidate detection",
+      "groundTruthReview": "Ground-truth review",
+      "modelEvaluation": "Model evaluation",
+      "counting": "Counting or density"
+    },
+    "stateDescriptions": {
+      "candidatePresent": "Candidate records are supplied; they are not a reviewed ground-truth annotation.",
+      "candidateAbsent": "No candidate detection record is supplied.",
+      "reviewedAnnotationPresent": "Reviewed annotation status is declared in supplied records; this is not independent verification.",
+      "reviewedAnnotationAbsent": "No reviewed annotation status is supplied.",
+      "evaluationRecordsPresent": "Evaluation record status is displayed separately; it does not establish model validity.",
+      "evaluationAbsent": "No model evaluation record is supplied.",
+      "countingAbsent": "No count or density estimate is supported by supplied records."
+    },
+    "referenceDiagnostics": "Reference-resolution reports",
+    "conclusionBoundary": "Available records do not by themselves establish pest presence, absence, species identity, population density, or a treatment decision. Conclusions remain insufficient unless a qualified human evaluates adequate evidence."
   },
   "limitations": {
     "title": "System limitations",
@@ -161,20 +724,184 @@
     }
   },
   "reports": {
-    "subtitle": "Report generation and export",
-    "unavailable": "Reports are not enabled",
-    "description": "No connected data source or report-generation workflow is available in this research demo."
+    "subtitle": "Session-based scientific reporting",
+    "eyebrow": "SCIENTIFIC RECORD",
+    "title": "Scientific Reports Center",
+    "description": "Review a print-ready account of the records currently supplied in this application session. No scientific result is generated by report assembly.",
+    "scopeLabel": "REPORT SCOPE",
+    "sessionScope": "Current application session only",
+    "sectionSelector": "Include report sections",
+    "sections": {
+      "overview": "Project overview",
+      "acquisition": "Acquisition",
+      "analysis": "Data quality & analysis",
+      "thermal": "Thermal research",
+      "evidence": "Evidence & limitations"
+    },
+    "print": "Print report",
+    "emptyTitle": "No session records supplied",
+    "emptyDescription": "The report can describe the project scope, but acquisition and analysis tables will remain empty until records are supplied in this session.",
+    "provenance": {
+      "synthetic": "Synthetic (declared)",
+      "real_sensor": "Real-sensor provenance (declared)",
+      "manual": "Manual (declared)",
+      "unknown": "Unknown"
+    },
+    "overview": {
+      "title": "Project scope and capability boundaries",
+      "scope": "CropGuard AI is a research interface for multimodal precision-agriculture data workflows associated with center-pivot field monitoring. Crop scope is listed here; it does not imply crop-specific field validation.",
+      "cropsTitle": "Supported crop scope",
+      "implementedTitle": "Implemented",
+      "implemented": "Session-based record inspection, declared acquisition relationships, reference diagnostics, sector-relative review, and evidence-state presentation.",
+      "simulatedTitle": "Simulated workflows",
+      "simulated": "Users can assemble draft RGB and thermal image-frame records using declared metadata and opaque references. These drafts are simulated and do not represent captured sensor payloads.",
+      "futureTitle": "Future research objectives",
+      "future": "Validated multimodal field datasets, independently reviewed annotations, evaluated models, and georeferenced monitoring require future research and verification."
+    },
+    "acquisition": {
+      "title": "Supplied acquisition records",
+      "event": "Acquisition event",
+      "session": "Session",
+      "timestamp": "Declared timestamp",
+      "provenance": "Provenance",
+      "modalities": "Linked modalities",
+      "inputSets": "Sample input sets",
+      "sector": "Declared sector reference",
+      "notDeclared": "Not declared",
+      "relativeSector": "{{sector}} · pivot-relative, {{resolution}} sectors",
+      "relativeSectorUnknownResolution": "{{sector}} · pivot-relative; resolution not declared",
+      "noEvents": "No acquisition events were supplied.",
+      "inputsTitle": "Individual input records",
+      "input": "Input record",
+      "modality": "Modality",
+      "availability": "Availability",
+      "validity": "Declared validity",
+      "noInputs": "No individual input records were supplied.",
+      "notAvailable": "Not available",
+      "notApplicable": "Not applicable",
+      "relationshipBoundary": "Event-to-input links are shown only when explicit relationship records are supplied. Shared timestamps or IDs do not establish synchronization. Provenance is a declared record field, not evidence that hardware is connected. Sector references are pivot-relative and are not geographic coordinates.",
+      "modes": {
+        "rgb_only": "RGB-only declared",
+        "thermal_only": "Thermal-only declared",
+        "rgb_thermal": "RGB + Thermal declared"
+      },
+      "validityStates": {
+        "valid": "Valid (declared)",
+        "invalid": "Invalid (declared)",
+        "unassessed": "Unassessed"
+      }
+    },
+    "analysis": {
+      "title": "Dataset quality and supplied analysis",
+      "datasetCount": "datasets",
+      "receivedInputs": "received inputs",
+      "annotationSets": "annotation sets",
+      "detectionRuns": "detection runs",
+      "evaluations": "evaluation records",
+      "inputStates": "Input states — unavailable: {{unavailable}} · missing: {{missing}} · invalid: {{invalid}} · unassessed: {{unassessed}}",
+      "datasetsTitle": "Dataset and reference-validation information",
+      "dataset": "Dataset",
+      "status": "Declared status",
+      "provenance": "Declared provenance",
+      "samples": "Samples",
+      "referenceStatus": "Reference status",
+      "referenceDiagnostics": "Reference diagnostics",
+      "diagnosticCount": "{{count}} diagnostics",
+      "noDiagnostics": "No diagnostics reported",
+      "noDatasets": "No dataset records were supplied.",
+      "datasetStates": {
+        "draft": "Draft",
+        "finalized": "Finalized"
+      },
+      "provenanceStates": {
+        "real": "Real (declared)",
+        "synthetic": "Synthetic (declared)",
+        "mixed": "Mixed (declared)",
+        "unknown": "Unknown"
+      },
+      "referenceStates": {
+        "ready": "Reference graph ready",
+        "blocked": "Reference graph blocked",
+        "indeterminate": "Reference graph indeterminate"
+      },
+      "finalizationNotAssessed": "Finalization eligibility not assessed",
+      "notSupplied": "Not supplied",
+      "annotationsTitle": "Ground-truth annotation records",
+      "noAnnotations": "No annotation records were supplied; scientific review has not been assessed.",
+      "detectionsTitle": "Detection pipeline records",
+      "noDetections": "No detection records were supplied.",
+      "candidateCount": "{{count}} candidate detections (supplied)",
+      "classifications": "Supplied classification labels (not independently verified)",
+      "declaredReason": "Supplied reason",
+      "evaluationsTitle": "Model evaluations and metrics",
+      "evaluation": "Evaluation record",
+      "split": "Declared split",
+      "countsLabel": "TP / FP / FN (supplied)",
+      "noEvaluations": "No model evaluation records were supplied.",
+      "metricStates": {
+        "calculated": "Calculated (supplied)",
+        "undefined": "Undefined",
+        "not_calculated": "Not calculated",
+        "unavailable": "Unavailable"
+      },
+      "metricsBoundary": "Counts and metric states are reported only when supplied. This interface does not calculate or independently verify them. Software test results are not scientific or field validation."
+    },
+    "thermal": {
+      "title": "Thermal input metadata",
+      "noInputs": "No thermal input records were supplied.",
+      "inputType": "Input type",
+      "inputKinds": {
+        "image_frame": "Thermal image frame",
+        "sensor_sample": "Thermal scalar sample"
+      },
+      "representation": "Representation",
+      "representations": {
+        "radiometric": "Radiometric (declared)",
+        "visualized": "Visualized (declared)",
+        "unknown": "Unknown"
+      },
+      "calibration": "Calibration state",
+      "calibrationStates": {
+        "calibrated": "Calibrated (declared)",
+        "uncalibrated": "Uncalibrated (declared)",
+        "unknown": "Unknown"
+      },
+      "notApplicable": "Not applicable",
+      "boundary": "Only supplied thermal metadata is shown. No thermogram or temperature reading is created. Thermal observations alone do not establish pest presence or species identity; declared calibration is not independently verified."
+    },
+    "evidence": {
+      "title": "Evidence summary and unresolved limitations",
+      "recordsPresent": "The tables above reflect records supplied to the current session. Their presence does not independently establish scientific validity.",
+      "noRecords": "No records are available for scientific assessment in this session.",
+      "gaps": {
+        "events": "No acquisition events are available.",
+        "inputs": "No sensor-input records are available.",
+        "thermal": "No thermal evidence records are available.",
+        "datasets": "No dataset records are available.",
+        "referenceReports": "No reference-resolution reports are available.",
+        "detections": "No detection or classification outputs are available.",
+        "annotations": "No ground-truth annotation or scientific-review records are available.",
+        "evaluation": "No model-evaluation records or performance metrics are available."
+      },
+      "validationBoundary": "Scientific review and field validation have not been independently assessed by this report. Supplied annotation-review statuses are declarations and are not verified here. Software tests verify software behavior only. No claims are made about pest presence, species, counts, field accuracy, pesticide savings, or operational readiness."
+    }
   },
   "settings": {
     "subtitle": "System and connection settings",
+    "status": "Not implemented",
     "unavailable": "Settings are not enabled",
     "description": "No physical devices or connection settings are configured in this version."
+  },
+  "launchSplash": {
+    "accessibleName": "CropGuard AI launch screen",
+    "tagline": "Intelligent Agricultural Monitoring"
   },
   "footer": {
     "project": "CropGuard AI · Research interface demonstration",
     "disclaimer": "Do not use this interface for operational or treatment decisions."
   },
   "common": {
+    "skipToContent": "Skip to content",
     "close": "Close",
     "save": "Save",
     "cancel": "Cancel",

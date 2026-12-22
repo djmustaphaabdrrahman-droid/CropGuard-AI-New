@@ -217,6 +217,16 @@ describe("sensor synchronization and spatial association contracts", () => {
     ).toBe(true);
   });
 
+  it("rejects sparse temporal synchronization input arrays", () => {
+    const sparseInputs: SensorInputTiming[] = [];
+    sparseInputs.length = 2;
+    sparseInputs[1] = { inputId: "input-b" };
+
+    expect(
+      validateTemporalSynchronization({ inputs: sparseInputs }).errors,
+    ).toContain("inputs[0] must contain a sensor input timing record");
+  });
+
   it("accepts valid pivot angles and rejects invalid angles", () => {
     expect(
       validateSensorSpatialAssociation({

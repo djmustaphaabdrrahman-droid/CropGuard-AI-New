@@ -45,6 +45,20 @@ describe("ground-truth annotation contract", () => {
     expect(validateGroundTruthAnnotationSet(negativeImage).isValid).toBe(true);
   });
 
+  it("rejects sparse annotations in a reviewed-complete set", () => {
+    const sparseAnnotations: GroundTruthObjectAnnotation[] = [];
+    sparseAnnotations.length = 2;
+    sparseAnnotations[1] = identifiedAnnotation;
+
+    expect(
+      validateGroundTruthAnnotationSet({
+        ...baseSet,
+        reviewStatus: "reviewed_complete",
+        annotations: sparseAnnotations,
+      }).errors,
+    ).toContain("annotations[0] must contain an object annotation");
+  });
+
   it("accepts an unreviewed image without annotations", () => {
     const unreviewed: GroundTruthAnnotationSet = {
       ...baseSet,

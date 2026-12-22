@@ -1,7 +1,9 @@
 import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
+import type { RefObject } from "react";
 import {
   BarChart3,
+  Cable,
   FileText,
   LayoutDashboard,
   Map,
@@ -13,6 +15,7 @@ import {
 } from "lucide-react";
 
 interface SidebarProps {
+  sidebarRef: RefObject<HTMLElement | null>;
   activeSection: string;
   isOpen: boolean;
   onClose: () => void;
@@ -21,7 +24,7 @@ interface SidebarProps {
 const navigationSections = [
   {
     label: "sidebar.navigation",
-    items: [{ key: "home", icon: LayoutDashboard, href: "#overview" }],
+    items: [{ key: "dashboard", icon: LayoutDashboard, href: "#overview" }],
   },
   {
     label: "sidebar.monitoring",
@@ -29,6 +32,7 @@ const navigationSections = [
       { key: "field", icon: Map, href: "#field-monitoring" },
       { key: "sectors", icon: Sprout, href: "#sector-analysis" },
       { key: "sensors", icon: Radio, href: "#sensor-monitoring" },
+      { key: "acquisition", icon: Cable, href: "#acquisition" },
     ],
   },
   {
@@ -46,6 +50,7 @@ const navigationSections = [
 ];
 
 export function Sidebar({
+  sidebarRef,
   activeSection,
   isOpen,
   onClose,
@@ -54,7 +59,10 @@ export function Sidebar({
 
   return (
     <aside
+      ref={sidebarRef}
       className={`sidebar${isOpen ? " sidebar-open" : ""}`}
+      role={isOpen ? "dialog" : undefined}
+      aria-modal={isOpen ? true : undefined}
       aria-label={t("sidebar.navigation")}
     >
       <div className="brand-lockup">
@@ -75,7 +83,7 @@ export function Sidebar({
         </button>
       </div>
 
-      <nav aria-label={t("sidebar.navigation")}>
+      <nav id="primary-navigation" aria-label={t("sidebar.navigation")}>
         {navigationSections.map((section) => (
           <div className="nav-group" key={section.label}>
             <div className="nav-label">{t(section.label)}</div>
@@ -97,20 +105,6 @@ export function Sidebar({
           </div>
         ))}
       </nav>
-
-      <div className="sidebar-footer">
-        <div className="sidebar-status">
-          <span className="status-dot" aria-hidden="true" />
-          <div>
-            <div className="sidebar-status-title">
-              {t("status.simulationMode")}
-            </div>
-            <div className="sidebar-status-copy">
-              {t("status.awaitingSensors")}
-            </div>
-          </div>
-        </div>
-      </div>
     </aside>
   );
 }

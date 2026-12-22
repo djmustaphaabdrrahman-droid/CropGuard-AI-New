@@ -106,7 +106,7 @@ function isOneOf<T extends string>(
   );
 }
 
-function hasOwn(value: Record<string, unknown>, key: string): boolean {
+function hasOwn(value: object, key: PropertyKey): boolean {
   return Object.prototype.hasOwnProperty.call(value, key);
 }
 
@@ -256,7 +256,15 @@ export function validateGroundTruthAnnotationSet(
 
     if (Array.isArray(value.annotations)) {
       const annotationIds = new Set<string>();
-      value.annotations.forEach((annotation, index) => {
+      for (let index = 0; index < value.annotations.length; index += 1) {
+        if (!hasOwn(value.annotations, index)) {
+          errors.push(
+            `annotations[${index}] must contain an object annotation`,
+          );
+          continue;
+        }
+
+        const annotation = value.annotations[index];
         const annotationValidation =
           validateGroundTruthObjectAnnotation(annotation);
         errors.push(
@@ -273,7 +281,7 @@ export function validateGroundTruthAnnotationSet(
             annotationIds.add(annotation.annotationId);
           }
         }
-      });
+      }
     }
   }
 

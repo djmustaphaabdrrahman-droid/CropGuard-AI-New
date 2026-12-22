@@ -72,6 +72,10 @@ function isOneOf<T extends string>(
   );
 }
 
+function hasOwn(value: object, key: PropertyKey): boolean {
+  return Object.prototype.hasOwnProperty.call(value, key);
+}
+
 function isSectorResolution(value: unknown): value is SectorResolution {
   return value === 8 || value === 16;
 }
@@ -149,7 +153,15 @@ export function validateTemporalSynchronization(
     errors.push("inputs must contain at least two distinct sensor input IDs");
   } else {
     const inputIds = new Set<string>();
-    value.inputs.forEach((input, index) => {
+    for (let index = 0; index < value.inputs.length; index += 1) {
+      if (!hasOwn(value.inputs, index)) {
+        errors.push(
+          `inputs[${index}] must contain a sensor input timing record`,
+        );
+        continue;
+      }
+
+      const input = value.inputs[index];
       const result = validateSensorInputTiming(input);
       errors.push(...result.errors.map((error) => `inputs[${index}].${error}`));
 
@@ -160,7 +172,7 @@ export function validateTemporalSynchronization(
           inputIds.add(input.inputId);
         }
       }
-    });
+    }
   }
 
   if (

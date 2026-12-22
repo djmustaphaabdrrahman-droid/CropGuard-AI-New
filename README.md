@@ -1,86 +1,47 @@
 # CropGuard AI
 
-**Intelligent Sensor-Monitoring and AI-Based Decision-Support System for Center-Pivot Irrigation/Spraying Machines**
+CropGuard AI is a research interface for precision-agriculture data workflows around center-pivot fields. It is built with React, TypeScript, Vite, Tailwind CSS, and i18next, with Arabic RTL and English LTR support.
 
-## Project Overview
+## Current application capabilities
 
-CropGuard AI is a decision-support system designed for integration with existing center-pivot irrigation/spraying machines in cereal fields. The system provides AI-powered guidance for targeted spraying operations while maintaining full safety interlocks and simulation capabilities.
+- Inspect pivot-relative sector layouts at 8- or 16-sector resolution.
+- Review supplied RGB, thermal, and other modality metadata without implying hardware connectivity.
+- Assemble draft acquisition records in the current browser session.
+- Inspect supplied datasets, candidate outputs, annotations, reference diagnostics, evidence states, and session-based reports.
+- Load an isolated synthetic showcase scenario. Its records and local visual illustrations are labeled synthetic; loading or exiting it does not add to or modify session acquisition records.
+- Build a native Android debug APK through Capacitor.
 
-## Key Principles
+## Scientific and operational limits
 
-- **No pest species pre-selection**: The system is designed to handle multiple pest types without assuming any specific target.
-- **Integration, not replacement**: Designed to integrate with existing pivot machinery without requiring redesign.
-- **Clear system distinctions**: Synthetic simulation, rule-based decision support, future trained AI, and physical hardware are explicitly separated.
-- **Data integrity**: Missing or invalid sensor data indicates uncertainty, not pest absence.
+The application does not connect to physical sensors or machinery, capture field data, train a model, establish pest species, or validate scientific performance. Candidate detections in the showcase are synthetic examples, not field findings. Missing or unavailable inputs do not indicate pest absence. No pesticide recommendation, spraying authorization, or pivot, pump, or PLC control is provided. Reports describe application-session records and are not field-validation evidence.
 
-## Scope and Exclusions
+Crop scope listed in the Reports section: _Triticum durum_, _Triticum aestivum_, and _Hordeum vulgare_. Listing a crop does not imply field testing or validation.
 
-This Phase 0 documentation focuses on planning and specification only. The project does not include:
+## Run locally
 
-- Real pesticide injection or pump control
-- Physical PLC-controlled machine operation
-- Claimed detection accuracy or field effectiveness
-- Validated pesticide savings
-
-## Technology Direction
-
-- **Frontend**: React, TypeScript, Vite, Tailwind CSS
-- **Testing**: Vitest
-- **Mobile**: Capacitor (Phase 8)
-- **RTL Support**: Arabic (default) with English support
-
-## Phases
-
-| Phase | Focus |
-|-------|-------|
-| 0 | Documentation |
-| 1 | Application skeleton |
-| 2 | Pivot geometry and sector engine |
-| 3 | Sensor simulation and pest observations |
-| 4 | Explainable decision support |
-| 5 | Targeted spraying simulation and safety interlocks |
-| 6 | Scientific experiments E1–E4 |
-| 7 | Database, authentication, persistence, and security |
-| 8 | Analytics, reports, and Android preparation |
-
-## Scientific Validation
-
-This project follows rigorous scientific methodology. All experiments (E1-E4) are designed as reproducible studies. Field-validation criteria must remain proposed until real experiments are performed.
-
-## Documentation Structure
-
-- [PROJECT_SPEC.md](docs/PROJECT_SPEC.md) - Detailed project requirements and constraints
-- [ARCHITECTURE.md](docs/ARCHITECTURE.md) - System architecture and component design
-- [ROADMAP.md](docs/ROADMAP.md) - Detailed phase breakdown and deliverables
-- [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md) - Testing approach and acceptance criteria
-- [SCIENTIFIC_VALIDATION_PLAN.md](docs/SCIENTIFIC_VALIDATION_PLAN.md) - Experiment design and validation criteria
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ or equivalent runtime
-- Git (for source control, Phase 1+)
-
-### Installation (Phase 1)
-
-```bash
+```powershell
 npm install
 npm run dev
 ```
 
-### Development
+Quality checks:
 
-```bash
-npm run build    # Production build
-npm run test     # Run tests
-npm run lint     # Linting
+```powershell
+npm run test:run
+npm run type-check
+npm run lint
+npm run build
 ```
 
-## Safety and Compliance
+## Android debug APK
 
-This system includes comprehensive safety interlocks. No real-world machine will operate without proper safety validation. Environmental and human safety are essential constraints throughout all phases.
+The Android platform project is included under `android/`. Install Node.js, JDK 21, Android SDK platform/build tools, and accept the Android SDK licenses. In PowerShell, point Capacitor/Gradle to the SDK and build:
 
-## Contributing
+```powershell
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
+npm install
+npm run android:build
+```
 
-All development follows the documented architecture and scientific validation plans. Each phase must pass its acceptance criteria before proceeding.
+The debug APK is written to `android\app\build\outputs\apk\debug\app-debug.apk`. This is a debug build; it is not a signed store release.

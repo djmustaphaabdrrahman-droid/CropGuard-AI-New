@@ -2,6 +2,7 @@
 node_modules/
 dist/
 coverage/
+.firebase/
 
 # Local environment files; keep example templates version-controlled
 .env*

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="field" x1="58" y1="350" x2="568" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172748"/>
+      <stop offset=".36" stop-color="#264C87"/>
+      <stop offset=".68" stop-color="#AD603E"/>
+      <stop offset="1" stop-color="#E9B553"/>
+    </linearGradient>
+    <radialGradient id="patch">
+      <stop stop-color="#F3C46B" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#E97B4A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="#111A29"/>
+  <path d="M0 0h640v400H0z" fill="url(#field)" opacity=".72"/>
+  <ellipse cx="176" cy="155" rx="145" ry="101" fill="url(#patch)"/>
+  <ellipse cx="452" cy="279" rx="182" ry="126" fill="url(#patch)"/>
+  <g stroke="#D3E5F4" stroke-opacity=".17">
+    <path d="M0 80h640M0 160h640M0 240h640M0 320h640"/>
+    <path d="M80 0v400M160 0v400M240 0v400M320 0v400M400 0v400M480 0v400M560 0v400"/>
+  </g>
+  <rect x="1" y="1" width="638" height="398" stroke="#CFD9E7" stroke-opacity=".24"/>
+</svg>
