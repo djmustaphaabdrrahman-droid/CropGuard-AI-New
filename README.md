@@ -6,7 +6,9 @@ CropGuard AI is a research interface for precision-agriculture data workflows ar
 
 - Inspect pivot-relative sector layouts at 8- or 16-sector resolution.
 - Review supplied RGB, thermal, and other modality metadata without implying hardware connectivity.
-- Assemble draft acquisition records in the current browser session.
+- Assemble draft acquisition records and field reports, persisted locally in browser IndexedDB.
+- Import sensor-node captures with their supplied image files and telemetry stored locally alongside the capture, separate from dataset measurements.
+- Export or import a single JSON backup containing local records and encoded capture images.
 - Inspect supplied datasets, candidate outputs, annotations, reference diagnostics, evidence states, and session-based reports.
 - Load an isolated synthetic showcase scenario. Its records and local visual illustrations are labeled synthetic; loading or exiting it does not add to or modify session acquisition records.
 - Build a native Android debug APK through Capacitor.
@@ -16,6 +18,8 @@ CropGuard AI is a research interface for precision-agriculture data workflows ar
 The application does not connect to physical sensors or machinery, capture field data, train a model, establish pest species, or validate scientific performance. Candidate detections in the showcase are synthetic examples, not field findings. Missing or unavailable inputs do not indicate pest absence. No pesticide recommendation, spraying authorization, or pivot, pump, or PLC control is provided. Reports describe application-session records and are not field-validation evidence.
 
 Crop scope listed in the Reports section: _Triticum durum_, _Triticum aestivum_, and _Hordeum vulgare_. Listing a crop does not imply field testing or validation.
+
+Local persistence is browser/device scoped and is not encrypted or synchronized to a server. Clearing browser site data can remove it; use the JSON backup controls to keep a copy.
 
 ## Run locally
 

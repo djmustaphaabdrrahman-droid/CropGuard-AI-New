@@ -913,5 +913,106 @@
     "filter": "Filter",
     "search": "Search",
     "clear": "Clear"
+  },
+  "persistence": {
+    "title": "Local records and backup",
+    "description": "Acquisition records, imported node captures, image files and field reports are stored in this browser on this device. Export a single JSON backup to keep a copy.",
+    "loading": "Restoring locally saved records…",
+    "error": "Local records could not be loaded or saved. Changes may not survive a reload.",
+    "retry": "Retry local storage",
+    "export": "Download full backup",
+    "import": "Import backup",
+    "replaceConfirm": "Importing this backup replaces all current local acquisition records, captures, and field reports. Continue?",
+    "feedback": {
+      "exported": "Backup download started.",
+      "imported": "Backup imported and saved locally.",
+      "error": "The backup operation failed. Existing local records were not intentionally replaced."
+    }
+  },
+  "nodeImport": {
+    "title": "Import a sensor-node capture",
+    "description": "Select the node's payload JSON together with its image files (RGB and/or thermal) to create a draft sample with real-sensor provenance.",
+    "boundary": "Import checks structure and file integrity only (non-empty, decodable image). It does not assess image quality, synchronization, calibration or any scientific result. Supplied telemetry and image files are kept with the local imported capture, not added as dataset measurements.",
+    "choose": "Choose node files",
+    "rejected": "Capture rejected",
+    "assembled": "Draft sample added",
+    "blocked": "Draft sample blocked",
+    "telemetryTitle": "Telemetry (display only)",
+    "telemetryNote": "These values are not part of the dataset sample yet.",
+    "errors": {
+      "noJson": "No payload .json file was selected.",
+      "badJson": "The payload file is not valid JSON.",
+      "missingFile": "Image file not selected",
+      "notImage": "File is empty or not a decodable image",
+      "duplicateCapture": "This capture ID has already been imported."
+    }
+  },
+  "decision": {
+    "title": "Treatment decision support",
+    "description": "Enter a field report. The tool compares it with thresholds and lists registered products for the crop and target. The engineer decides.",
+    "boundary": "This is a rule-based aid, not a trained model and not a prescription. Doses appear only for products a person has verified against the Algerian label or the INPV index. Thresholds marked placeholder must be replaced by local ones.",
+    "evaluate": "Evaluate report",
+    "thresholdUsed": "Threshold used",
+    "candidates": "Registry products for this crop and target",
+    "labelDose": "Label dose",
+    "doseHidden": "Dose not shown: product not verified against the label.",
+    "verified": "Verified by / against",
+    "unverified": "Unverified starter entry: check name, composition and registration.",
+    "warnings": "Warnings",
+    "confirm": "Final decision, product choice and dose belong to the agronomist, following the label and local regulation.",
+    "fields": {
+      "crop": "Crop",
+      "target": "Disease",
+      "growthStage": "Growth stage (Zadoks)",
+      "incidence": "Incidence (%)",
+      "severity": "Severity on inspected leaf layer (%)",
+      "humidity": "Relative humidity (%)",
+      "daysSince": "Days since last treatment",
+      "lastFrac": "FRAC codes of last fungicide",
+      "area": "Area (ha)"
+    },
+    "hints": {
+      "growthStage": "0 to 99, for example 39 = flag leaf fully emerged"
+    },
+    "crops": {
+      "durum_wheat": "Durum wheat",
+      "bread_wheat": "Bread wheat",
+      "barley": "Barley"
+    },
+    "targets": {
+      "septoria": "Septoria leaf blotch",
+      "yellow_rust": "Yellow rust",
+      "brown_rust": "Brown rust",
+      "powdery_mildew": "Powdery mildew",
+      "fusarium_head_blight": "Fusarium head blight"
+    },
+    "levels": {
+      "insufficient_data": "Insufficient or invalid data",
+      "no_action": "No treatment indicated",
+      "monitor": "Monitor and re-inspect",
+      "consider_treatment": "Treatment may be justified"
+    },
+    "codes": {
+      "invalid_field": "Invalid value: {{field}}",
+      "severity_required": "Severity is required for this disease.",
+      "outside_stage_window": "Growth stage {{stage}} is outside the window {{min}}–{{max}} used for this disease.",
+      "below_threshold": "Below the treatment threshold.",
+      "near_threshold": "At least half of the threshold: re-inspect soon.",
+      "threshold_reached": "Threshold reached (incidence {{incidence}}%).",
+      "humid_conditions": "Humidity {{rh}}% favours disease development.",
+      "placeholder_threshold": "Threshold is a placeholder: replace it with the local extension value.",
+      "no_registered_product": "No registry product matches this crop and disease. Check the INPV index.",
+      "dose_not_verified": "At least one product has no verified label dose.",
+      "stage_beyond_label": "Growth stage is beyond a product's latest label stage: dose withheld.",
+      "same_mode_of_action": "Same FRAC group as the last application: resistance risk, prefer another mode of action.",
+      "only_single_mode_of_action": "All listed products share FRAC group 3 (azoles): no alternation possible within this list.",
+      "recent_treatment": "Last treatment only {{days}} days ago: check the label's interval.",
+      "check_label_and_inpv": "Confirm registration, dose, interval, safety and protective equipment on the label."
+    },
+    "registry": {
+      "info": "Product registry in use: {{count}} entries. Load your own JSON file to add verified label data.",
+      "load": "Load registry file (JSON)",
+      "badJson": "The file is not valid JSON."
+    }
   }
 }

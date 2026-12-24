@@ -6,6 +6,19 @@ This roadmap outlines the phased development of CropGuard AI from documentation 
 
 ---
 
+## Current Status (December 2026)
+
+The checkboxes below were written before implementation and are not maintained one by one. What exists on the `master` branch and in this change:
+
+- Application skeleton: React 19, TypeScript, Vite, Tailwind, i18n (ar/en, RTL), Vitest, Capacitor Android.
+- Strict in-memory data model for acquisition events, sensor inputs, sample input sets and draft multimodal datasets, with assembly and validation services.
+- Simulated acquisition workspace (provenance `synthetic`).
+- Sensor-node ingestion (`cropguard-node-v1`): contract in `docs/DEVICE_NODE_CONTRACT.md`, service, import screen, and `device/node_capture.py`. Provenance `real_sensor`.
+- Treatment decision support (rule-based, `docs/DECISION_SUPPORT.md`): thresholds are placeholders and the product registry is an unverified starter list.
+- Not done: persistent storage, multispectral and environment data in the model, field data, any model training or scientific validation. No performance result is claimed.
+
+---
+
 ## Phase 0: Documentation (COMPLETE ✓)
 
 ### Deliverables

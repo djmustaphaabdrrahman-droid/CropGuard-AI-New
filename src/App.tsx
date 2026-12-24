@@ -16,6 +16,9 @@ import { ScientificVisualization } from "./components/Dashboard/ScientificVisual
 import { AnalysisSection } from "./components/Dashboard/AnalysisSection";
 import { SensorMonitoringCenter } from "./components/SensorMonitoring/SensorMonitoringCenter";
 import { AcquisitionWorkspace } from "./components/Acquisition/AcquisitionWorkspace";
+import { DecisionSupportPanel } from "./components/Acquisition/DecisionSupportPanel";
+import { NodeImport } from "./components/Acquisition/NodeImport";
+import { WorkspaceBackupControls } from "./components/Acquisition/WorkspaceBackupControls";
 import { ScientificReportsCenter } from "./components/Reports/ScientificReportsCenter";
 import { DemoModeBanner } from "./components/Demo/DemoModeBanner";
 import { LaunchSplash } from "./components/LaunchSplash/LaunchSplash";
@@ -301,7 +304,10 @@ function AppContent(): ReactElement {
             className={`screen-view${activeSection === "acquisition" && !demoMode ? " is-current" : ""}`}
             hidden={activeSection !== "acquisition" || demoMode}
           >
+            <WorkspaceBackupControls />
             <AcquisitionWorkspace />
+            <NodeImport />
+            <DecisionSupportPanel />
           </div>
           {activeSection === "acquisition" && demoMode && (
             <section

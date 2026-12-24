@@ -1115,3 +1115,94 @@ html[dir="rtl"] .nav-item:hover {
     border-block-end-color: #e0e7e8;
   }
 }
+.persistence-status {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.persistence-status.is-error,
+.workspace-backup-controls .is-error {
+  color: var(--color-danger);
+}
+
+.workspace-backup-controls .is-success {
+  color: var(--color-status-success);
+}
+
+.persistence-status button {
+  margin-inline-start: 0.75rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.workspace-backup-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+}
+
+.workspace-backup-controls h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.workspace-backup-controls p {
+  margin-block: 0.35rem 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.workspace-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.workspace-backup-actions button,
+.workspace-backup-actions label {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.workspace-backup-actions input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.workspace-backup-actions button:focus-visible,
+.workspace-backup-actions label:focus-within,
+.persistence-status button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .workspace-backup-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .workspace-backup-actions > * {
+    flex: 1;
+  }
+}
